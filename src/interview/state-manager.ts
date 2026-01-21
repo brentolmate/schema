@@ -20,7 +20,7 @@ const VALID_TRANSITIONS: Record<InterviewPhase, InterviewPhase[]> = {
   opening: ['exploring'],
   exploring: ['probing', 'confirming', 'opening'],
   probing: ['exploring', 'confirming'],
-  confirming: ['exploring', 'complete'],
+  confirming: ['exploring', 'complete' as const],
   complete: [] // Terminal state
 };
 
