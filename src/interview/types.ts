@@ -44,8 +44,11 @@ export interface DomainModelIR {
 
 /**
  * Partial IR for incremental extraction during interview
+ * Allows concepts to be partially defined
  */
-export type PartialDomainModelIR = Partial<DomainModelIR>;
+export type PartialDomainModelIR = Omit<DomainModelIR, 'concepts'> & {
+  concepts: Partial<DomainModelIR['concepts']>;
+};
 
 /**
  * Interview phase states
