@@ -1,0 +1,162 @@
+# Requirements: SCHEMA
+
+**Defined:** 2026-01-21
+**Core Value:** The smallest system that can generate working methodology systems for multiple diverse domains
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Discovery & Interview
+
+- [ ] **DISC-01**: System conducts conversational thread-following interview (not checklist)
+- [ ] **DISC-02**: System extracts universal concepts: project, unit, phase, artifact, degradation, verification
+- [ ] **DISC-03**: System provides interactive CLI prompts with input validation
+- [ ] **DISC-04**: User confirms understanding before generation proceeds
+
+### Template System
+
+- [ ] **TMPL-01**: System uses Eta 3.x template engine for code generation
+- [ ] **TMPL-02**: Templates support variable interpolation
+- [ ] **TMPL-03**: Templates support partial/component includes for composition
+- [ ] **TMPL-04**: Templates support basic logic (conditionals, loops)
+- [ ] **TMPL-05**: System provides hybrid generation (templates for structure + LLM for domain content)
+- [ ] **TMPL-06**: Template output produces valid Claude Code YAML frontmatter
+
+### Generation
+
+- [ ] **GEN-01**: System generates SKILL.md with valid YAML frontmatter
+- [ ] **GEN-02**: System generates subagent definitions with scoped tool permissions
+- [ ] **GEN-03**: System generates hook JSON files (session-start, post-tool-use, verification gates)
+- [ ] **GEN-04**: System generates state file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md)
+- [ ] **GEN-05**: System generates unit-level templates (CONTEXT.md, PLAN.md, SUMMARY.md)
+- [ ] **GEN-06**: System extracts and uses domain-specific vocabulary
+- [ ] **GEN-07**: System generates domain-specific verification criteria
+- [ ] **GEN-08**: System models degradation (how methodology breaks down over time)
+- [ ] **GEN-09**: Generated systems install to `~/.claude/skills/schema/{domain}/`
+
+### Validation
+
+- [ ] **VALD-01**: System validates YAML frontmatter syntax
+- [ ] **VALD-02**: System validates JSON hook structure
+- [ ] **VALD-03**: System detects file collisions before installation
+- [ ] **VALD-04**: System provides static validation before installation
+- [ ] **VALD-05**: System provides dynamic validation (dry-run mode)
+- [ ] **VALD-06**: System warns about anti-patterns in generated configuration
+
+### Installation
+
+- [ ] **INST-01**: Installation is idempotent (running twice doesn't break things)
+- [ ] **INST-02**: System provides helpful error messages (not technical failures)
+- [ ] **INST-03**: System supports dry-run mode (validate without touching filesystem)
+- [ ] **INST-04**: System shows preview/diff before writing files
+- [ ] **INST-05**: System supports rollback capability (undo failed generation)
+
+### CLI
+
+- [ ] **CLI-01**: System provides --help flag with usage examples
+- [ ] **CLI-02**: System uses Inquirer-style interactive prompts
+- [ ] **CLI-03**: System provides progressive disclosure (simple first use, power features later)
+- [ ] **CLI-04**: All commands have clear namespacing (`/schema:*`)
+
+### Multi-Domain Proof
+
+- [ ] **PROOF-01**: System generates working methodology for Domain 1
+- [ ] **PROOF-02**: System generates working methodology for Domain 2
+- [ ] **PROOF-03**: System generates working methodology for Domain 3
+- [ ] **PROOF-04**: All three domains are meaningfully different (not minor variations)
+- [ ] **PROOF-05**: Generated systems pass their own validation checks
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Presets & Library
+
+- **PRESET-01**: System provides preset library (book, album, course, research, strategy)
+- **PRESET-02**: Users can save custom systems as presets
+
+### System Management
+
+- **MIGRATE-01**: System supports versioning and migration paths
+- **MIGRATE-02**: System can export/import systems as packages
+- **MIGRATE-03**: System provides registry for sharing systems
+
+### GSD Integration
+
+- **GSD-01**: System can ingest existing GSD installations
+- **GSD-02**: System can convert GSD to SCHEMA format
+
+### Advanced Features
+
+- **TELE-01**: System provides opt-in telemetry for pattern learning
+- **TELE-02**: System learns from successful patterns across users
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Visual system builder | Fundamentally different product; CLI-first is core to SCHEMA |
+| Multi-user collaboration | Requires backend; complexity explosion; Git provides collaboration |
+| GUI builders | Scriptability loss; CI/CD friction; accessibility issues |
+| Runtime dependency | Generated systems should be self-contained |
+| Custom file formats | Use target platform's native format (Claude Code skills, Markdown, JSON) |
+| Pure LLM generation | Hallucinations; inconsistent structure; hybrid is required |
+| Checklist interviews | Don't surface what actually matters; thread-following is required |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| DISC-01 | Phase 1 | Pending |
+| DISC-02 | Phase 1 | Pending |
+| DISC-03 | Phase 1 | Pending |
+| DISC-04 | Phase 1 | Pending |
+| TMPL-01 | Phase 2 | Pending |
+| TMPL-02 | Phase 2 | Pending |
+| TMPL-03 | Phase 2 | Pending |
+| TMPL-04 | Phase 2 | Pending |
+| TMPL-05 | Phase 3 | Pending |
+| TMPL-06 | Phase 2 | Pending |
+| GEN-01 | Phase 2 | Pending |
+| GEN-02 | Phase 2 | Pending |
+| GEN-03 | Phase 2 | Pending |
+| GEN-04 | Phase 2 | Pending |
+| GEN-05 | Phase 2 | Pending |
+| GEN-06 | Phase 3 | Pending |
+| GEN-07 | Phase 3 | Pending |
+| GEN-08 | Phase 1 | Pending |
+| GEN-09 | Phase 4 | Pending |
+| VALD-01 | Phase 4 | Pending |
+| VALD-02 | Phase 4 | Pending |
+| VALD-03 | Phase 4 | Pending |
+| VALD-04 | Phase 4 | Pending |
+| VALD-05 | Phase 4 | Pending |
+| VALD-06 | Phase 4 | Pending |
+| INST-01 | Phase 4 | Pending |
+| INST-02 | Phase 6 | Pending |
+| INST-03 | Phase 4 | Pending |
+| INST-04 | Phase 4 | Pending |
+| INST-05 | Phase 4 | Pending |
+| CLI-01 | Phase 6 | Pending |
+| CLI-02 | Phase 1 | Pending |
+| CLI-03 | Phase 6 | Pending |
+| CLI-04 | Phase 6 | Pending |
+| PROOF-01 | Phase 5 | Pending |
+| PROOF-02 | Phase 5 | Pending |
+| PROOF-03 | Phase 5 | Pending |
+| PROOF-04 | Phase 5 | Pending |
+| PROOF-05 | Phase 5 | Pending |
+
+**Coverage:**
+- v1 requirements: 35 total
+- Mapped to phases: 35
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-01-21*
+*Last updated: 2026-01-21 after initial definition*
