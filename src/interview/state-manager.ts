@@ -8,6 +8,7 @@ import type {
   InterviewPhase,
   Message,
   PartialDomainModelIR,
+  DomainModelIR,
   Contradiction
 } from './types.js';
 
@@ -175,6 +176,28 @@ export function getMessageCounts(state: ConversationState): Record<string, numbe
     },
     {} as Record<string, number>
   );
+}
+
+/**
+ * Updates only the concepts portion of the extracted model
+ * @param state - Current conversation state
+ * @param conceptUpdates - Partial concepts to merge
+ * @returns New ConversationState with updated concepts
+ */
+export function updateConcepts(
+  state: ConversationState,
+  conceptUpdates: Partial<DomainModelIR['concepts']>
+): ConversationState {
+  const existingConcepts = state.extractedModel?.concepts ?? {};
+  const mergedConcepts = { ...existingConcepts, ...conceptUpdates };
+
+  return {
+    ...state,
+    extractedModel: {
+      ...state.extractedModel,
+      concepts: mergedConcepts
+    }
+  };
 }
 
 /**
