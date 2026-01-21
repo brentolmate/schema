@@ -6,10 +6,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type {
   Message,
-  UniversalConcept,
   PartialDomainModelIR,
-  Contradiction,
-  BaseUniversalConcept
+  Contradiction
 } from '../interview/types.js';
 
 /**
