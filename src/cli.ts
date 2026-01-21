@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import { program } from 'commander';
+import { runInterview } from './interview/index.js';
+import { saveDomainModel, domainModelExists } from './utils/fs.js';
 
 const PACKAGE_VERSION = '0.1.0';
 
@@ -12,10 +14,60 @@ program
 program
   .command('interview [domain]')
   .description('Start conversational interview to extract domain understanding')
-  .action((domain: string | undefined) => {
-    console.log('Interview system coming soon');
-    if (domain) {
-      console.log(`Domain: ${domain}`);
+  .option('-r, --resume', 'Resume an existing interview (coming soon)', false)
+  .action(async (domain: string | undefined, options: { resume: boolean }) => {
+    // Check for resume flag
+    if (options.resume) {
+      console.log('Resume functionality is coming soon in a future update.');
+      console.log('For now, a new interview will be started.\n');
+    }
+
+    try {
+      // Get the current working directory
+      const projectDir = process.cwd();
+
+      // Run the interview
+      const domainModel = await runInterview(projectDir, domain);
+
+      // Check if model already exists
+      const existingModel = await domainModelExists(domainModel.meta.domainName, projectDir);
+
+      if (existingModel) {
+        console.log(`\n⚠️  Domain model for "${domainModel.meta.domainName}" already exists.`);
+        console.log('   Run with --overwrite flag to replace it, or delete the existing model first.');
+        console.log(`   Existing model: .planning/domains/${domainModel.meta.domainName}/model.md`);
+        process.exit(1);
+      }
+
+      // Save the domain model
+      const savedPath = await saveDomainModel(domainModel, projectDir);
+
+      console.log('\n' + '='.repeat(60));
+      console.log('✓ Domain model saved successfully!');
+      console.log('='.repeat(60));
+      console.log(`\n  Domain: ${domainModel.meta.domainName}`);
+      console.log(`  File:   ${savedPath}`);
+      console.log(`\n  You can now use this model for further processing.`);
+      console.log('  Run "schema help" to see available commands.\n');
+
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error('\n❌ Error: ' + error.message);
+
+        // Provide helpful suggestions for common errors
+        if (error.message.includes('ANTHROPIC_API_KEY')) {
+          console.error('\n💡 Suggestion: Set the ANTHROPIC_API_KEY environment variable:');
+          console.error('   export ANTHROPIC_API_KEY=your_key_here');
+          console.error('\n   Or create a .env file with your API key.');
+        } else if (error.message.includes('EACCES') || error.message.includes('permission')) {
+          console.error('\n💡 Suggestion: Check file permissions for the .planning directory.');
+        } else if (error.message.includes('ENOENT')) {
+          console.error('\n💡 Suggestion: Make sure you\'re in a valid project directory.');
+        }
+      } else {
+        console.error('\n❌ An unknown error occurred during the interview.');
+      }
+      process.exit(1);
     }
   });
 
