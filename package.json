@@ -1,0 +1,38 @@
+{
+  "name": "schema",
+  "version": "0.1.0",
+  "description": "Generate domain-specific methodology implementations for Claude Code",
+  "type": "module",
+  "bin": {
+    "schema": "./dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "claude-code",
+    "methodology",
+    "domain-modeling",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "inquirer": "^9.3.7",
+    "yaml": "^2.7.0",
+    "eta": "^3.5.0",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "@types/node": "^20.17.12",
+    "@types/inquirer": "^9.0.8",
+    "tsx": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
