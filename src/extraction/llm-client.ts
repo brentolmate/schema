@@ -4,8 +4,13 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
-import type { Message } from '../interview/types.js';
-import type { UniversalConcept, PartialDomainModelIR, Contradiction } from '../interview/types.js';
+import type {
+  Message,
+  UniversalConcept,
+  PartialDomainModelIR,
+  Contradiction,
+  BaseUniversalConcept
+} from '../interview/types.js';
 
 /**
  * Analysis result from LLM response analysis
@@ -21,7 +26,7 @@ export interface AnalysisResult {
  * Hint about a concept mentioned in the conversation
  */
 export interface ConceptHint {
-  concept: keyof UniversalConcept;
+  concept: 'project' | 'unit' | 'phase' | 'artifact' | 'degradation' | 'verification';
   name: string;
   synonyms: string[];
   context: string;

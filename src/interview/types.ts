@@ -12,13 +12,78 @@ export interface Message {
 }
 
 /**
- * Universal concept type - domain-specific terminology mapping
- * Each of the 6 universal concepts follows this structure
+ * Base universal concept structure
  */
-export interface UniversalConcept {
+export interface BaseUniversalConcept {
   name: string;
   synonyms: string[];
   description?: string;
+}
+
+/**
+ * Project concept: Container for work (repository, book, album, etc.)
+ */
+export interface ProjectConcept extends BaseUniversalConcept {}
+
+/**
+ * Unit concept: Atomic work piece (function, scene, song, etc.)
+ */
+export interface UnitConcept extends BaseUniversalConcept {
+  completionCriteria?: string[];
+}
+
+/**
+ * Phase concept: Natural workflow stage (development, editing, mixing, etc.)
+ */
+export interface PhaseConcept extends BaseUniversalConcept {
+  ordering?: string[];
+}
+
+/**
+ * Artifact concept: Persistent output (commit, draft, recording, etc.)
+ */
+export interface ArtifactConcept extends BaseUniversalConcept {
+  formats?: string[];
+}
+
+/**
+ * Degradation concept: What rots over time (bugs, staleness, fatigue, etc.)
+ */
+export interface DegradationConcept extends BaseUniversalConcept {
+  sources?: string[];
+}
+
+/**
+ * Verification concept: How you know it's right (tests, review, listening, etc.)
+ */
+export interface VerificationConcept extends BaseUniversalConcept {
+  methods?: string[];
+  frequency?: string;
+}
+
+/**
+ * Universal concept type - domain-specific terminology mapping
+ * Each of the 6 universal concepts follows this structure
+ */
+export type UniversalConcept =
+  | ProjectConcept
+  | UnitConcept
+  | PhaseConcept
+  | ArtifactConcept
+  | DegradationConcept
+  | VerificationConcept;
+
+/**
+ * The 6 universal concepts structure
+ * Represents all concepts together for convenience
+ */
+export interface UniversalConcepts {
+  project: ProjectConcept;
+  unit: UnitConcept;
+  phase: PhaseConcept;
+  artifact: ArtifactConcept;
+  degradation: DegradationConcept;
+  verification: VerificationConcept;
 }
 
 /**
@@ -31,14 +96,7 @@ export interface DomainModelIR {
     generatedAt: Date;
     schemaVersion: string;
   };
-  concepts: {
-    project: UniversalConcept;
-    unit: UniversalConcept;
-    phase: UniversalConcept;
-    artifact: UniversalConcept;
-    degradation: UniversalConcept;
-    verification: UniversalConcept;
-  };
+  concepts: UniversalConcepts;
   examples: string[];
 }
 
