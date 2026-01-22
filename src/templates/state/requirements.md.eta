@@ -1,0 +1,90 @@
+# Requirements: {{=it.domain.name}}
+
+## Core Requirements
+
+The {{=it.domain.name}} methodology requires:
+
+1. **{{=it.concepts.project.name}} Organization**
+   - Work must be organized into {{=it.helpers.pluralize(it.concepts.project.name.toLowerCase())}}
+   - Each {{=it.concepts.project.name.toLowerCase()}} has a clear scope and boundary
+
+2. **{{=it.concepts.unit.name}} Definition**
+   - Work should be broken down into atomic {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}
+   - Each {{=it.concepts.unit.name.toLowerCase()}} must be independently completable
+
+3. **{{=it.concepts.phase.name}} Progression**
+   - Work should follow the defined workflow stages
+   - {{?it.concepts.phase.extras.ordering}}Sequence: {{=it.concepts.phase.extras.ordering.join(' → ')}}{{/}}
+
+4. **{{=it.concepts.artifact.name}} Production**
+   - Persistent {{=it.helpers.pluralize(it.concepts.artifact.name.toLowerCase())}} must be produced
+   - {{?it.concepts.artifact.extras.formats}}Valid formats: {{=it.helpers.formatList(it.concepts.artifact.extras.formats)}}
+
+## {{=it.concepts.project.name}} Requirements
+
+{{?it.concepts.unit.extras.completionCriteria}}
+### {{=it.concepts.unit.name}} Completion Criteria
+
+Each {{=it.concepts.unit.name.toLowerCase()}} must meet these criteria:
+
+{{~it.concepts.unit.extras.completionCriteria :criterion}}
+- {{=criterion}}
+{{~}}
+{{/}}
+
+{{?it.concepts.artifact.extras.formats}}
+### {{=it.concepts.artifact.name}} Standards
+
+{{=it.concepts.artifact.name}} must follow these format standards:
+
+{{~it.concepts.artifact.extras.formats :format}}
+- {{=format}}
+{{~}}
+{{/}}
+{{/}}
+
+## Verification Requirements
+
+{{?it.concepts.verification.name}}
+### {{=it.concepts.verification.name}} Standards
+
+Quality is ensured through {{=it.concepts.verification.name.toLowerCase()}}.
+
+{{?it.concepts.verification.extras.methods}}
+**Required Methods:**
+{{~it.concepts.verification.extras.methods :method}}
+- {{=method}}
+{{~}}
+{{/}}
+
+{{?it.concepts.verification.extras.frequency}}
+**Frequency:** {{=it.concepts.verification.extras.frequency}}
+{{/}}
+
+{{else}}
+### Quality Standards
+
+All {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}} must be verified as complete before proceeding to the next phase.
+{{/}}
+
+## {{=it.concepts.degradation.name}} Prevention
+
+{{?it.concepts.degradation.name}}
+To prevent accumulation of {{=it.concepts.degradation.name.toLowerCase()}}:
+
+{{?it.concepts.degradation.extras.sources}}
+{{~it.concepts.degradation.extras.sources :source}}
+- {{=source}}
+{{~}}
+{{/}}
+
+{{else}}
+To maintain quality and prevent issues:
+- Regular review of all {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}
+- Clear completion criteria before starting work
+- Verification of outputs before proceeding
+{{/}}
+
+---
+*Requirements for {{=it.domain.name}} methodology*
+*Last updated: {{=new Date().toISOString().split('T')[0]}}*
