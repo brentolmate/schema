@@ -20,7 +20,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **TMPL-02**: Templates support variable interpolation
 - [x] **TMPL-03**: Templates support partial/component includes for composition
 - [x] **TMPL-04**: Templates support basic logic (conditionals, loops)
-- [ ] **TMPL-05**: System provides hybrid generation (templates for structure + LLM for domain content)
+- [x] **TMPL-05**: System provides hybrid generation (templates for structure + LLM for domain content)
 - [x] **TMPL-06**: Template output produces valid Claude Code YAML frontmatter
 
 ### Generation
@@ -30,8 +30,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **GEN-03**: System generates hook JSON files (session-start, post-tool-use, verification gates)
 - [x] **GEN-04**: System generates state file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md)
 - [x] **GEN-05**: System generates unit-level templates (CONTEXT.md, PLAN.md, SUMMARY.md)
-- [ ] **GEN-06**: System extracts and uses domain-specific vocabulary
-- [ ] **GEN-07**: System generates domain-specific verification criteria
+- [x] **GEN-06**: System extracts and uses domain-specific vocabulary
+- [x] **GEN-07**: System generates domain-specific verification criteria
 - [x] **GEN-08**: System models degradation (how methodology breaks down over time)
 - [ ] **GEN-09**: Generated systems install to `~/.claude/skills/schema/{domain}/`
 
@@ -120,15 +120,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TMPL-02 | Phase 2 | Complete |
 | TMPL-03 | Phase 2 | Complete |
 | TMPL-04 | Phase 2 | Complete |
-| TMPL-05 | Phase 3 | Pending |
+| TMPL-05 | Phase 3 | Complete |
 | TMPL-06 | Phase 2 | Complete |
 | GEN-01 | Phase 2 | Complete |
 | GEN-02 | Phase 2 | Complete |
 | GEN-03 | Phase 2 | Complete |
 | GEN-04 | Phase 2 | Complete |
 | GEN-05 | Phase 2 | Complete |
-| GEN-06 | Phase 3 | Pending |
-| GEN-07 | Phase 3 | Pending |
+| GEN-06 | Phase 3 | Complete |
+| GEN-07 | Phase 3 | Complete |
 | GEN-08 | Phase 1 | Complete |
 | GEN-09 | Phase 4 | Pending |
 | VALD-01 | Phase 4 | Pending |
