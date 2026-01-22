@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 3 of 6 (LLM Content & Hybrid Pipeline)
-Plan: 2 of 4 in current phase
-Status: Plan 03-02 complete
-Last activity: 2026-01-22 — Hybrid content integration complete
+Plan: 3 of 4 in current phase
+Status: Plan 03-03 complete
+Last activity: 2026-01-22 — CLI flag and template rendering complete
 
-Progress: [████████████████░░] 44% (Phase 2 complete, Plans 03-01, 03-02 of 4 done)
+Progress: [████████████████░░] 47% (Phase 2 complete, Plans 03-01, 03-02, 03-03 of 4 done)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 4.2 minutes
-- Total execution time: ~42 minutes
+- Total plans completed: 11
+- Average duration: 4.5 minutes
+- Total execution time: ~50 minutes
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [████████████████░░] 44% (Phase 2 
 |-------|-------|----------|----------|
 | 1 | 4 | 4 | 6.5 min |
 | 2 | 4 | 4 | 5 min |
-| 3 | 2 | 2 | 3.5 min |
+| 3 | 3 | 3 | 3.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (8 min), 03-01 (3 min), 03-02 (4 min)
+- Last 5 plans: 02-04 (8 min), 03-01 (3 min), 03-02 (4 min), 03-03 (8 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -107,6 +107,13 @@ Recent decisions affecting current work:
 - generateMethodology() accepts both boolean dryRun and options object for flexible API
 - Content generated but not yet passed to generators - future enhancement in 03-03
 
+**Plan 03-03 Decisions (2026-01-22):**
+- Dual generation paths maintain backward compatibility (useContent defaults to false)
+- Templates use conditional rendering to support both modes via inline conditionals
+- Generator functions split into base and content-aware variants (generateXWithContent)
+- Agent template uses it.agent.displayName || it.agent.name for phase lookup
+- Orchestrator switches generation paths based on enrichedViewModel availability
+
 ### Pending Todos
 
 None yet.
@@ -118,9 +125,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 03-02-PLAN.md (hybrid content integration)
+Stopped at: Completed 03-03-PLAN.md (CLI flag and template rendering complete)
 Resume file: None
-Next: Plan 03-03 - Template rendering with LLM content
+Next: Plan 03-04 - End-to-end testing and validation
 
 ## Phase 1 Plans Created
 
@@ -150,3 +157,4 @@ Next: Plan 03-03 - Template rendering with LLM content
 |------|------|------------|-------|--------|
 | 03-01 | 1 | yes | Prompt templates + LLM generators + validator | Complete |
 | 03-02 | 2 | yes | Type extensions + orchestrator integration | Complete |
+| 03-03 | 3 | yes | CLI flag + template conditional rendering | Complete |
