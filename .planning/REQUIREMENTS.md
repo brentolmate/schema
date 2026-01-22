@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Discovery & Interview
 
-- [ ] **DISC-01**: System conducts conversational thread-following interview (not checklist)
-- [ ] **DISC-02**: System extracts universal concepts: project, unit, phase, artifact, degradation, verification
-- [ ] **DISC-03**: System provides interactive CLI prompts with input validation
-- [ ] **DISC-04**: User confirms understanding before generation proceeds
+- [x] **DISC-01**: System conducts conversational thread-following interview (not checklist)
+- [x] **DISC-02**: System extracts universal concepts: project, unit, phase, artifact, degradation, verification
+- [x] **DISC-03**: System provides interactive CLI prompts with input validation
+- [x] **DISC-04**: User confirms understanding before generation proceeds
 
 ### Template System
 
@@ -32,7 +32,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **GEN-05**: System generates unit-level templates (CONTEXT.md, PLAN.md, SUMMARY.md)
 - [ ] **GEN-06**: System extracts and uses domain-specific vocabulary
 - [ ] **GEN-07**: System generates domain-specific verification criteria
-- [ ] **GEN-08**: System models degradation (how methodology breaks down over time)
+- [x] **GEN-08**: System models degradation (how methodology breaks down over time)
 - [ ] **GEN-09**: Generated systems install to `~/.claude/skills/schema/{domain}/`
 
 ### Validation
@@ -55,7 +55,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### CLI
 
 - [ ] **CLI-01**: System provides --help flag with usage examples
-- [ ] **CLI-02**: System uses Inquirer-style interactive prompts
+- [x] **CLI-02**: System uses Inquirer-style interactive prompts
 - [ ] **CLI-03**: System provides progressive disclosure (simple first use, power features later)
 - [ ] **CLI-04**: All commands have clear namespacing (`/schema:*`)
 
@@ -112,10 +112,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISC-01 | Phase 1 | Pending |
-| DISC-02 | Phase 1 | Pending |
-| DISC-03 | Phase 1 | Pending |
-| DISC-04 | Phase 1 | Pending |
+| DISC-01 | Phase 1 | Complete |
+| DISC-02 | Phase 1 | Complete |
+| DISC-03 | Phase 1 | Complete |
+| DISC-04 | Phase 1 | Complete |
 | TMPL-01 | Phase 2 | Pending |
 | TMPL-02 | Phase 2 | Pending |
 | TMPL-03 | Phase 2 | Pending |
