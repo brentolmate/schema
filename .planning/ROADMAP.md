@@ -13,7 +13,7 @@ SCHEMA is a meta-system that generates domain-specific methodology implementatio
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Discovery & Domain Modeling** - Conversational interview that extracts universal concepts from domain experts
-- [ ] **Phase 2: Templates & Structural Generation** - Template system that produces valid Claude Code skill format
+- [x] **Phase 2: Templates & Structural Generation** - Template system that produces valid Claude Code skill format
 - [ ] **Phase 3: LLM Content & Hybrid Pipeline** - Domain-specific content generation using LLM intelligence
 - [ ] **Phase 4: Validation & Installation** - Safety gates and installation to Claude Code skills directory
 - [ ] **Phase 5: Multi-Domain Proof** - Validation across three meaningfully different domains
@@ -64,11 +64,13 @@ Plans:
 
 **Plans**: 4 plans in 3 waves
 
+**Status:** ✅ Complete (2026-01-22)
+
 Plans:
-- [ ] 02-01-PLAN.md — Eta engine + view model transformation + template helpers
-- [ ] 02-02-PLAN.md — Template files (skills, agents, hooks, state)
-- [ ] 02-03-PLAN.md — Generators + validators (skill, agent, hook, state)
-- [ ] 02-04-PLAN.md — CLI generate command + end-to-end verification
+- [x] 02-01-PLAN.md — Eta engine + view model transformation + template helpers
+- [x] 02-02-PLAN.md — Template files (skills, agents, hooks, state)
+- [x] 02-03-PLAN.md — Generators + validators (skill, agent, hook, state)
+- [x] 02-04-PLAN.md — CLI generate command + end-to-end verification
 
 ---
 
@@ -159,7 +161,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Discovery & Domain Modeling | 4/4 | ✅ Complete | 2026-01-22 |
-| 2. Templates & Structural Generation | 0/4 | Not started | - |
+| 2. Templates & Structural Generation | 4/4 | ✅ Complete | 2026-01-22 |
 | 3. LLM Content & Hybrid Pipeline | 0/TBD | Not started | - |
 | 4. Validation & Installation | 0/TBD | Not started | - |
 | 5. Multi-Domain Proof | 0/TBD | Not started | - |
