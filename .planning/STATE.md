@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** The smallest system that can generate working methodology systems for multiple diverse domains
-**Current focus:** Phase 2 - Methodology Generation (ready to begin)
+**Current focus:** Phase 2 - Templates & Structural Generation
 
 ## Current Position
 
-Phase: 1 of 6 (Discovery & Domain Modeling) - **PHASE 1 COMPLETE**
-Plan: 4 of 4 in current phase - **ALL PLANS COMPLETE**
-Status: Phase complete
-Last activity: 2026-01-22 — Completed 01-04-PLAN.md (Interview orchestrator + CLI wiring + file persistence)
+Phase: 2 of 6 (Templates & Structural Generation)
+Plan: 1 of ? in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 02-01-PLAN.md (Template rendering infrastructure)
 
-Progress: [██████████░░░░] 17% (Phase 1 of 6 complete)
+Progress: [██████████████░░░░░░░░░░░░] 23% (Phase 1 complete, 1/6 Phase 2 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 3.5 minutes
-- Total execution time: ~14 minutes
+- Total plans completed: 5
+- Average duration: 3.2 minutes
+- Total execution time: ~16 minutes
 
 **By Phase:**
 
 | Phase | Plans | Complete | Avg/Plan |
 |-------|-------|----------|----------|
 | 1 | 4 | 4 | 3.5 min |
-| 2 | TBD | 0 | - |
+| 2 | ? | 1 | 2 min |
 
 **Recent Trend:**
-- Last 4 plans: 01-01 (<1 min), 01-02 (3 min), 01-03 (7 min), 01-04 (15 min with checkpoint)
+- Last 5 plans: 01-01 (<1 min), 01-02 (3 min), 01-03 (7 min), 01-04 (15 min), 02-01 (2 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -65,6 +65,13 @@ Recent decisions affecting current work:
 - Contradictions flagged immediately when detected
 - Resume capability stubbed for future implementation (not in Phase 1)
 
+**Plan 02-01 Decisions (2026-01-22):**
+- Custom delimiters {{ }} prevent conflicts with YAML frontmatter in templates
+- Lazy-loading template compilation improves CLI startup time
+- View model layer decouples IR structure from template concerns
+- Helper functions injected via it.helpers.* for consistent formatting
+- Partials start with underscore (_) and use .eta extension
+
 ### Pending Todos
 
 None yet.
@@ -75,10 +82,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22 00:30 UTC
-Stopped at: Completed 01-04-PLAN.md (Interview orchestrator + CLI wiring + file persistence)
+Last session: 2026-01-22 22:40 UTC
+Stopped at: Completed 02-01-PLAN.md (Template rendering infrastructure)
 Resume file: None
-Next: Begin Phase 2 - Methodology Generation
+Next: Continue Phase 2 - Template files (02-02)
 
 ## Phase 1 Plans Created
 
@@ -90,3 +97,11 @@ Next: Begin Phase 2 - Methodology Generation
 | 01-04 | 4 | no | Interview orchestrator + CLI wiring + file persistence | Complete |
 
 **Phase 1 Complete:** All interview system components implemented, working `schema interview` command produces valid Domain Model IR files.
+
+## Phase 2 Plans Created
+
+| Plan | Wave | Autonomous | Focus | Status |
+|------|------|------------|-------|--------|
+| 02-01 | 1 | yes | Template rendering infrastructure | Complete |
+| 02-02 | 2 | yes | Template files (SKILL.md, state files, hooks) | Pending |
+| 02-03 | 3 | yes | Batch file generation with error collection | Pending |
