@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** The smallest system that can generate working methodology systems for multiple diverse domains
-**Current focus:** Phase 3 - LLM Content & Hybrid Pipeline (ready to begin)
+**Current focus:** Phase 3 - LLM Content & Hybrid Pipeline (Plan 1 of 4 complete)
 
 ## Current Position
 
-Phase: 2 of 6 (Templates & Structural Generation) - **PHASE 2 COMPLETE ✓**
-Plan: 4 of 4 in current phase - **ALL PLANS COMPLETE**
-Status: Phase verified (5/5 must-haves)
-Last activity: 2026-01-22 — Phase 2 verification passed
+Phase: 3 of 6 (LLM Content & Hybrid Pipeline)
+Plan: 1 of 4 in current phase
+Status: Plan 03-01 complete
+Last activity: 2026-01-22 — Content generation infrastructure complete
 
-Progress: [██████████████░░░░] 33% (Phase 2 of 6 complete)
+Progress: [███████████████░░░] 39% (Phase 2 complete, Plan 03-01 of 4 done)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 4.5 minutes
-- Total execution time: ~36 minutes
+- Total plans completed: 9
+- Average duration: 4.3 minutes
+- Total execution time: ~39 minutes
 
 **By Phase:**
 
@@ -29,9 +29,10 @@ Progress: [██████████████░░░░] 33% (Phase 2 
 |-------|-------|----------|----------|
 | 1 | 4 | 4 | 6.5 min |
 | 2 | 4 | 4 | 5 min |
+| 3 | 1 | 1 | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (15 min), 02-01 (2 min), 02-02 (12 min), 02-03 (5 min), 02-04 (8 min)
+- Last 5 plans: 02-04 (8 min), 03-01 (3 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -91,6 +92,14 @@ Recent decisions affecting current work:
 - Error formatting grouped by file improves debuggability
 - Orchestrator pattern separates IR loading, rendering, and file writing concerns
 
+**Plan 03-01 Decisions (2026-01-22):**
+- Reuse existing LLMClient from Phase 1 instead of creating new wrapper class
+- Use JSON.parse + manual validation instead of Zod to avoid extra dependency
+- Fallback content uses domain vocabulary from IR (unit.name, verification.name) not generic placeholders
+- All prompt builders specify "Return ONLY valid JSON" to minimize conversational filler
+- generateAllContent uses Promise.all for parallel generation of all three content types
+- Lazy import of prompts to avoid circular dependencies between generators and prompts
+
 ### Pending Todos
 
 None yet.
@@ -102,9 +111,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Phase 2 verification passed (5/5 must-haves)
+Stopped at: Completed 03-01-PLAN.md (content generation infrastructure)
 Resume file: None
-Next: Begin Phase 3 - LLM Content & Hybrid Pipeline
+Next: Plan 03-02 - Hybrid content integration (inject LLM content into templates)
 
 ## Phase 1 Plans Created
 
@@ -127,3 +136,9 @@ Next: Begin Phase 3 - LLM Content & Hybrid Pipeline
 | 02-04 | 3 | no | CLI generate command + orchestrator | Complete |
 
 **Phase 2 Complete ✓:** Template system produces valid Claude Code YAML frontmatter and structural file skeletons. Eta engine with {{ }} delimiters, ViewModel IR transformation, 8 template files, validators for YAML/JSON, `schema generate <domain>` CLI command with --dry-run.
+
+## Phase 3 Plans Created
+
+| Plan | Wave | Autonomous | Focus | Status |
+|------|------|------------|-------|--------|
+| 03-01 | 1 | yes | Prompt templates + LLM generators + validator | Complete |
