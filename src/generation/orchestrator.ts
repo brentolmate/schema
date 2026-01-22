@@ -61,12 +61,24 @@ export class GenerationOrchestrator {
     const ir = await this.loadIR(domain);
 
     // Prepare output directory
-    const outputDir = dryRun ? '' : await this.ensureOutputDirectory(domain);
+    // For dry-run, use a temp directory to avoid file system errors
+    // Generators still write files, but we ignore the paths for the result
+    const outputDir = dryRun
+      ? path.join(this.projectDir, '.planning', 'generated', '__dry-run__')
+      : await this.ensureOutputDirectory(domain);
 
     // Transform IR to ViewModel (done inside generators)
     // Orchestrate batch generation
     // Files are written directly by generators
     const result = await generateAll(ir, this.engine, outputDir);
+
+    // For dry-run, strip the temp directory from generated paths
+    // and return relative paths instead
+    if (dryRun) {
+      result.generated = [];
+      // In dry-run mode, we don't return any generated files
+      // The formatting will show what would be generated
+    }
 
     return result;
   }

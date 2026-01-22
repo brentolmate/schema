@@ -10,43 +10,23 @@ This {{=it.concepts.unit.name.toLowerCase()}} is part of the **{{=it.domain.name
 
 **Type:** {{=it.concepts.unit.name}}
 
-{{?it.concepts.unit.description}}
-{{=it.concepts.unit.description}}
-{{/}}
+{{=it.concepts.unit.description || ''}}
 
-{{?it.concepts.unit.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.unit.extras.synonyms)}}
-{{/}}
+{{=it.concepts.unit.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.unit.extras.synonyms) : ''}}
 
-{{?it.concepts.unit.extras.completionCriteria}}
-## Completion Criteria
-
-This {{=it.concepts.unit.name.toLowerCase()}} is complete when:
-
-{{~it.concepts.unit.extras.completionCriteria :criterion}}
-- [ ] {{=criterion}}
-{{~}}
-{{/}}
+{{=it.concepts.unit.extras?.completionCriteria ? '## Completion Criteria\n\nThis ' + it.concepts.unit.name.toLowerCase() + ' is complete when:\n\n' + it.concepts.unit.extras.completionCriteria.map(c => '- [ ] ' + c).join('\n') : ''}}
 
 ## Dependencies
 
 ### Within {{=it.concepts.project.name}}
 
-{{?it.concepts.phase.extras.ordering}}
-This {{=it.concepts.unit.name.toLowerCase()}} is part of the **{{=it.concepts.phase.name}}** phase.
-
-**Workflow context:** {{=it.concepts.phase.extras.ordering.join(' → ')}}
-
-Previous phases should be complete before starting this {{=it.concepts.unit.name.toLowerCase()}}.
-{{/}}
+{{=it.concepts.phase.extras?.ordering ? 'This ' + it.concepts.unit.name.toLowerCase() + ' is part of the **' + it.concepts.phase.name + '** phase.\n\n**Workflow context:** ' + it.concepts.phase.extras.ordering.join(' → ') + '\n\nPrevious phases should be complete before starting this ' + it.concepts.unit.name.toLowerCase() + '.' : ''}}
 
 ### Related {{=it.helpers.pluralize(it.concepts.artifact.name)}}
 
 This {{=it.concepts.unit.name.toLowerCase()}} produces or modifies {{=it.concepts.artifact.name.toLowerCase()}}.
 
-{{?it.concepts.artifact.extras.formats}}
-**Expected formats:** {{=it.helpers.formatList(it.concepts.artifact.extras.formats)}}
-{{/}}
+{{=it.concepts.artifact.extras?.formats ? '**Expected formats:** ' + it.helpers.formatList(it.concepts.artifact.extras.formats) : ''}}
 
 ## {{=it.concepts.artifact.name}} Outputs
 
@@ -54,38 +34,11 @@ This {{=it.concepts.unit.name.toLowerCase()}} should produce:
 
 - [ ] List expected {{=it.concepts.artifact.name.toLowerCase()}} outputs here
 
-{{?it.concepts.artifact.extras.formats}}
-**Format requirements:**
-{{~it.concepts.artifact.extras.formats :format}}
-- {{=format}}
-{{~}}
-{{/}}
+{{=it.concepts.artifact.extras?.formats ? '**Format requirements:**\n' + it.concepts.artifact.extras.formats.map(f => '- ' + f).join('\n') : ''}}
 
 ## Verification
 
-{{?it.concepts.verification.name}}
-### {{=it.concepts.verification.name}}
-
-How to verify this {{=it.concepts.unit.name.toLowerCase()}} is complete:
-
-{{?it.concepts.verification.extras.methods}}
-{{~it.concepts.verification.extras.methods :method}}
-- [ ] {{=method}}
-{{~}}
-{{/}}
-
-{{?it.concepts.verification.extras.frequency}}
-**Frequency:** {{=it.concepts.verification.extras.frequency}}
-{{/}}
-
-{{else}}
-### Verification
-
-How to verify this {{=it.concepts.unit.name.toLowerCase()}} is complete:
-- [ ] Review completion criteria
-- [ ] Check {{=it.concepts.artifact.name.toLowerCase()}} outputs
-- [ ] Confirm dependencies are satisfied
-{{/}}
+{{=it.concepts.verification.name ? '### ' + it.concepts.verification.name + '\n\nHow to verify this ' + it.concepts.unit.name.toLowerCase() + ' is complete:\n\n' + (it.concepts.verification.extras?.methods ? it.concepts.verification.extras.methods.map(m => '- [ ] ' + m).join('\n') : '') + (it.concepts.verification.extras?.frequency ? '\n**Frequency:** ' + it.concepts.verification.extras.frequency : '') : '### Verification\n\nHow to verify this ' + it.concepts.unit.name.toLowerCase() + ' is complete:\n- [ ] Review completion criteria\n- [ ] Check ' + it.concepts.artifact.name.toLowerCase() + ' outputs\n- [ ] Confirm dependencies are satisfied'}}
 
 ## Notes
 

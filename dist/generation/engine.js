@@ -5,11 +5,42 @@
  * with custom delimiters to avoid YAML frontmatter conflicts.
  */
 import { Eta } from 'eta';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = join(__filename, '..');
+const __dirname = dirname(__filename);
+/**
+ * Resolves the default template directory
+ *
+ * Templates are stored in src/templates but when running from compiled code
+ * we need to find them relative to the project root. This function handles
+ * both development (running from src) and production (running from dist).
+ */
+function resolveDefaultTemplateDir() {
+    // When running from dist, __dirname will be something like:
+    // /path/to/project/dist/generation
+    // We need to go up two levels to get to project root, then to src/templates
+    const pathSegments = __dirname.split(join('dist', 'generation'));
+    if (pathSegments.length > 1) {
+        // We're in dist mode - use src/templates
+        return join(pathSegments[0], 'src', 'templates');
+    }
+    // Fallback: try to go up from generation directory
+    // This handles both src/generation and dist/generation cases
+    const upOne = join(__dirname, '..');
+    const srcTemplates = join(upOne, 'templates');
+    const distTemplates = join(__dirname, '..', 'src', 'templates');
+    // Check which one exists
+    if (existsSync(srcTemplates)) {
+        return srcTemplates;
+    }
+    if (existsSync(distTemplates)) {
+        return distTemplates;
+    }
+    // Default to src/templates (will fail if doesn't exist, which is correct)
+    return join(upOne, 'templates');
+}
 /**
  * Template Engine class
  *
@@ -19,13 +50,11 @@ const __dirname = join(__filename, '..');
 export class TemplateEngine {
     cache = new Map();
     eta;
-    partialsPath;
     templateDir;
     partialsConfigured = false;
     constructor(templateDir) {
         // Default to src/templates relative to project root
-        this.templateDir = templateDir || join(__dirname, '../templates');
-        this.partialsPath = join(this.templateDir, 'partials');
+        this.templateDir = templateDir || resolveDefaultTemplateDir();
         // Configure Eta with custom delimiters to avoid YAML conflicts
         this.eta = new Eta({
             views: this.templateDir,
@@ -69,45 +98,27 @@ export class TemplateEngine {
         // Read and compile template
         const templateContent = this.readTemplateFile(fullPath);
         const compiled = this.eta.compile(templateContent);
+        // Bind compiled function to Eta instance for context
+        const boundTemplate = compiled.bind(this.eta);
         // Cache the compiled template
         this.cache.set(cacheKey, {
-            template: compiled,
+            template: boundTemplate,
             compiledAt: new Date(),
         });
-        return compiled(data);
+        return boundTemplate(data);
     }
     /**
      * Configures partial templates for includes
-     * Reads files from partials directory and registers them
+     *
+     * Note: Eta loads partials automatically from the views/partials directory
+     * when using {{> partialName }} syntax. We don't need to manually register them.
+     * This method exists for future custom partial loading needs.
      */
     configurePartials() {
-        if (!existsSync(this.partialsPath)) {
-            // Partials directory doesn't exist yet - skip
-            return;
-        }
-        const files = readdirSync(this.partialsPath);
-        for (const file of files) {
-            // Only process files starting with underscore (_)
-            if (!file.startsWith('_') || !file.endsWith('.eta')) {
-                continue;
-            }
-            const partialPath = join(this.partialsPath, file);
-            const partialName = file.replace(/^_/, '').replace(/\.eta$/, '');
-            const partialKey = `partials/${partialName}`;
-            try {
-                const content = readFileSync(partialPath, 'utf-8');
-                const compiled = this.eta.compile(content);
-                // Cache the partial
-                this.cache.set(partialKey, {
-                    template: compiled,
-                    compiledAt: new Date(),
-                });
-            }
-            catch (error) {
-                // Log error but continue with other partials
-                console.warn(`Warning: Failed to load partial '${partialName}':`, error);
-            }
-        }
+        // Eta automatically loads partials from views/partials directory
+        // Partials should be referenced as {{> partialName }} in templates
+        // No manual registration needed with our current setup
+        this.partialsConfigured = true;
     }
     /**
      * Clears all cached templates

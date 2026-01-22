@@ -9,77 +9,52 @@
 This methodology uses {{=it.helpers.pluralize(it.concepts.project.name.toLowerCase())}} to organize work in the {{=it.domain.name}} domain.
 
 ### {{=it.concepts.project.name}}
-The primary container for work. {{?it.concepts.project.description}}{{=it.concepts.project.description}}{{/}}.
 
-{{?it.concepts.project.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.project.extras.synonyms)}}
-{{/}}
+The primary container for work. {{=it.concepts.project.description || ''}}.
+
+{{=it.concepts.project.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.project.extras.synonyms) : ''}}
 
 ### {{=it.concepts.unit.name}}
-The atomic unit of work. {{?it.concepts.unit.description}}{{=it.concepts.unit.description}}{{/}}.
 
-{{?it.concepts.unit.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.unit.extras.synonyms)}}
-{{/}}
+The atomic unit of work. {{=it.concepts.unit.description || ''}}.
 
-{{?it.concepts.unit.extras.completionCriteria}}
-**Completion Criteria:**
-{{~it.concepts.unit.extras.completionCriteria :criterion}}
-- {{=criterion}}
-{{~}}
-{{/}}
+{{=it.concepts.unit.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.unit.extras.synonyms) : ''}}
+
+{{=it.concepts.unit.extras?.completionCriteria ? '**Completion Criteria:** ' + it.helpers.formatList(it.concepts.unit.extras.completionCriteria) : ''}}
 
 ### {{=it.concepts.phase.name}}
-{{?it.concepts.phase.description}}{{=it.concepts.phase.description}}{{/}}.
 
-{{?it.concepts.phase.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.phase.extras.synonyms)}}
-{{/}}
+{{=it.concepts.phase.description || ''}}.
 
-{{?it.concepts.phase.extras.ordering}}
-**Workflow:** {{=it.concepts.phase.extras.ordering.join(' → ')}}
-{{/}}
+{{=it.concepts.phase.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.phase.extras.synonyms) : ''}}
+
+{{=it.concepts.phase.extras?.ordering ? '**Workflow:** ' + it.concepts.phase.extras.ordering.join(' → ') : ''}}
 
 ### {{=it.concepts.artifact.name}}
-{{?it.concepts.artifact.description}}{{=it.concepts.artifact.description}}{{/}}.
 
-{{?it.concepts.artifact.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.artifact.extras.synonyms)}}
-{{/}}
+{{=it.concepts.artifact.description || ''}}.
 
-{{?it.concepts.artifact.extras.formats}}
-**Formats:** {{=it.helpers.formatList(it.concepts.artifact.extras.formats)}}
-{{/}}
+{{=it.concepts.artifact.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.artifact.extras.synonyms) : ''}}
 
-{{?it.concepts.degradation.name}}
+{{=it.concepts.artifact.extras?.formats ? '**Formats:** ' + it.helpers.formatList(it.concepts.artifact.extras.formats) : ''}}
+
 ### {{=it.concepts.degradation.name}}
-{{?it.concepts.degradation.description}}{{=it.concepts.degradation.description}}{{/}}.
 
-{{?it.concepts.degradation.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.degradation.extras.synonyms)}}
-{{/}}
+{{=it.concepts.degradation.description || ''}}.
 
-{{?it.concepts.degradation.extras.sources}}
-**Sources:** {{=it.helpers.formatList(it.concepts.degradation.extras.sources)}}
-{{/}}
-{{/}}
+{{=it.concepts.degradation.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.degradation.extras.synonyms) : ''}}
 
-{{?it.concepts.verification.name}}
+{{=it.concepts.degradation.extras?.sources ? '**Sources:** ' + it.helpers.formatList(it.concepts.degradation.extras.sources) : ''}}
+
 ### {{=it.concepts.verification.name}}
-{{?it.concepts.verification.description}}{{=it.concepts.verification.description}}{{/}}.
 
-{{?it.concepts.verification.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.verification.extras.synonyms)}}
-{{/}}
+{{=it.concepts.verification.description || ''}}.
 
-{{?it.concepts.verification.extras.methods}}
-**Methods:** {{=it.helpers.formatList(it.concepts.verification.extras.methods)}}
-{{/}}
+{{=it.concepts.verification.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.verification.extras.synonyms) : ''}}
 
-{{?it.concepts.verification.extras.frequency}}
-**Frequency:** {{=it.concepts.verification.extras.frequency}}
-{{/}}
-{{/}}
+{{=it.concepts.verification.extras?.methods ? '**Methods:** ' + it.helpers.formatList(it.concepts.verification.extras.methods) : ''}}
+
+{{=it.concepts.verification.extras?.frequency ? '**Frequency:** ' + it.concepts.verification.extras.frequency : ''}}
 
 ## Vocabulary
 
@@ -87,29 +62,16 @@ Domain-specific terminology for {{=it.domain.name}}:
 
 | Term | Synonyms |
 |------|----------|
-| {{=it.concepts.project.name}} | {{?it.concepts.project.extras.synonyms}}{{=it.concepts.project.extras.synonyms.join(', ')}}{{/}} |
-| {{=it.concepts.unit.name}} | {{?it.concepts.unit.extras.synonyms}}{{=it.concepts.unit.extras.synonyms.join(', ')}}{{/}} |
-| {{=it.concepts.phase.name}} | {{?it.concepts.phase.extras.synonyms}}{{=it.concepts.phase.extras.synonyms.join(', ')}}{{/}} |
-| {{=it.concepts.artifact.name}} | {{?it.concepts.artifact.extras.synonyms}}{{=it.concepts.artifact.extras.synonyms.join(', ')}}{{/}} |
-{{?it.concepts.degradation.name}}
-| {{=it.concepts.degradation.name}} | {{?it.concepts.degradation.extras.synonyms}}{{=it.concepts.degradation.extras.synonyms.join(', ')}}{{/}} |
-{{/}}
-{{?it.concepts.verification.name}}
-| {{=it.concepts.verification.name}} | {{?it.concepts.verification.extras.synonyms}}{{=it.concepts.verification.extras.synonyms.join(', ')}}{{/}} |
-{{/}}
+| {{=it.concepts.project.name}} | {{=it.concepts.project.extras?.synonyms ? it.concepts.project.extras.synonyms.join(', ') : ''}} |
+| {{=it.concepts.unit.name}} | {{=it.concepts.unit.extras?.synonyms ? it.concepts.unit.extras.synonyms.join(', ') : ''}} |
+| {{=it.concepts.phase.name}} | {{=it.concepts.phase.extras?.synonyms ? it.concepts.phase.extras.synonyms.join(', ') : ''}} |
+| {{=it.concepts.artifact.name}} | {{=it.concepts.artifact.extras?.synonyms ? it.concepts.artifact.extras.synonyms.join(', ') : ''}} |
+| {{=it.concepts.degradation.name}} | {{=it.concepts.degradation.extras?.synonyms ? it.concepts.degradation.extras.synonyms.join(', ') : ''}} |
+| {{=it.concepts.verification.name}} | {{=it.concepts.verification.extras?.synonyms ? it.concepts.verification.extras.synonyms.join(', ') : ''}} |
 
 ## Typical Workflow
 
-{{?it.concepts.phase.extras.ordering}}
-Work in {{=it.domain.name}} progresses through these phases:
-
-{{~it.concepts.phase.extras.ordering :phaseName}}
-{{=loop.index}}. {{=phaseName}}
-{{~}}
-
-{{else}}
-Work in {{=it.domain.name}} flows through the {{=it.concepts.phase.name}} stage.
-{{/}}
+{{=it.concepts.phase.extras?.ordering ? it.concepts.phase.extras.ordering.map((p, i) => i + 1 + '. ' + p).join('\n') : 'Work flows through the ' + it.concepts.phase.name + ' stage.'}}
 
 ---
 *Methodology for {{=it.domain.name}} domain*

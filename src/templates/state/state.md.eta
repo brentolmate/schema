@@ -16,12 +16,8 @@ Reference to extracted concepts for {{=it.domain.name}} domain:
 | Unit | {{=it.concepts.unit.name}} | {{=it.concepts.unit.description || 'Atomic work unit'}} |
 | Phase | {{=it.concepts.phase.name}} | {{=it.concepts.phase.description || 'Workflow stage'}} |
 | Artifact | {{=it.concepts.artifact.name}} | {{=it.concepts.artifact.description || 'Persistent output'}} |
-{{?it.concepts.degradation.name}}
-| Degradation | {{=it.concepts.degradation.name}} | {{=it.concepts.degradation.description || 'What degrades over time'}} |
-{{/}}
-{{?it.concepts.verification.name}}
-| Verification | {{=it.concepts.verification.name}} | {{=it.concepts.verification.description || 'How you know it is correct'}} |
-{{/}}
+{{=it.concepts.degradation.name ? '| Degradation | ' + it.concepts.degradation.name + ' | ' + (it.concepts.degradation.description || 'What degrades over time') + ' |' : ''}}
+{{=it.concepts.verification.name ? '| Verification | ' + it.concepts.verification.name + ' | ' + (it.concepts.verification.description || 'How you know it is correct') + ' |' : ''}}
 
 ## Session Continuity
 

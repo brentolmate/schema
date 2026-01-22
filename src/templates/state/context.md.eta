@@ -1,0 +1,32 @@
+# Context: {{=it.concepts.unit.name}}
+
+## Domain
+
+This {{=it.concepts.unit.name.toLowerCase()}} is part of the **{{=it.domain.name}}** methodology.
+
+{{=it.domain.summary}}
+
+## {{=it.concepts.unit.name}} Context
+
+**Current {{=it.concepts.unit.name}}:** [Name of current {{=it.concepts.unit.name.toLowerCase()}}]
+
+### Description
+
+[Describe the purpose and scope of this {{=it.concepts.unit.name.toLowerCase()}}]
+
+### Relationships
+
+- **Part of:** {{=it.concepts.project.name}} - {{=it.concepts.phase.name}} phase
+- **Produces:** {{=it.concepts.artifact.name.toLowerCase()}}
+- **Next:** [Next {{=it.concepts.unit.name.toLowerCase()}} or phase]
+
+## Requirements
+
+{{=it.concepts.unit.extras?.completionCriteria ? '**Completion Criteria:**\n' + it.concepts.unit.extras.completionCriteria.map(c => '- [ ] ' + c).join('\n') : ''}}
+
+## Notes
+
+[Add relevant context, decisions, blockers, or considerations for this {{=it.concepts.unit.name.toLowerCase()}}]
+
+---
+*Part of {{=it.domain.name}} methodology*

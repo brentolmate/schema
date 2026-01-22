@@ -1,7 +1,7 @@
 ---
 name: {{=it.domain.slug}}-skill
 description: {{=it.concepts.project.name}} methodology skill for {{=it.domain.name}} domains. Use when working with {{=it.concepts.project.name.toLowerCase()}} planning, execution, or review.
-{{?it.concepts.artifact.name}}additionalContext: This methodology focuses on {{=it.concepts.artifact.name.toLowerCase()}} as key deliverables.{{/}}
+{{=it.concepts.artifact.name ? 'additionalContext: This methodology focuses on ' + it.concepts.artifact.name.toLowerCase() + ' as key deliverables.' : ''}}
 ---
 
 # {{=it.concepts.project.name}} Methodology
@@ -10,100 +10,67 @@ description: {{=it.concepts.project.name}} methodology skill for {{=it.domain.na
 
 ## Core Concepts
 
-{{~['project', 'unit', 'phase', 'artifact', 'degradation', 'verification'] :key}}
-{{?it.concepts[key].name || key === 'project'}}
-### {{=it.concepts[key].name || it.helpers.capitalize(key)}}
+### {{=it.concepts.project.name}}
 
-{{?it.concepts[key].description}}
-{{=it.concepts[key].description}}
-{{/}}
-
-{{?key === 'project'}}
 The primary container for work in this domain.
 
-{{?it.concepts.project.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.project.extras.synonyms)}}
-{{/}}
-{{/}}
+{{=it.concepts.project.description || ''}}
 
-{{?key === 'unit'}}
+{{=it.concepts.project.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.project.extras.synonyms) : ''}}
+
+### {{=it.concepts.unit.name}}
+
 The atomic unit of work in this domain.
 
-{{?it.concepts.unit.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.unit.extras.synonyms)}}
-{{/}}
+{{=it.concepts.unit.description || ''}}
 
-{{?it.concepts.unit.extras.completionCriteria}}
-**Completion Criteria:**
-{{~it.concepts.unit.extras.completionCriteria :criterion}}
-- {{=criterion}}
-{{~}}
-{{/}}
-{{/}}
+{{=it.concepts.unit.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.unit.extras.synonyms) : ''}}
 
-{{?key === 'phase'}}
+{{=it.concepts.unit.extras?.completionCriteria ? '**Completion Criteria:**\n' + it.helpers.formatList(it.concepts.unit.extras.completionCriteria) : ''}}
+
+### {{=it.concepts.phase.name}}
+
 The natural workflow stages that work progresses through.
 
-{{?it.concepts.phase.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.phase.extras.synonyms)}}
-{{/}}
+{{=it.concepts.phase.description || ''}}
 
-{{?it.concepts.phase.extras.ordering}}
-**Typical Sequence:**
-{{=it.concepts.phase.extras.ordering.join(' → ')}}
-{{/}}
-{{/}}
+{{=it.concepts.phase.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.phase.extras.synonyms) : ''}}
 
-{{?key === 'artifact'}}
+{{=it.concepts.phase.extras?.ordering ? '**Typical Sequence:** ' + it.concepts.phase.extras.ordering.join(' → ') : ''}}
+
+### {{=it.concepts.artifact.name}}
+
 The persistent outputs produced during work.
 
-{{?it.concepts.artifact.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.artifact.extras.synonyms)}}
-{{/}}
+{{=it.concepts.artifact.description || ''}}
 
-{{?it.concepts.artifact.extras.formats}}
-**Formats:**
-{{~it.concepts.artifact.extras.formats :format}}
-- {{=format}}
-{{~}}
-{{/}}
-{{/}}
+{{=it.concepts.artifact.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.artifact.extras.synonyms) : ''}}
 
-{{?key === 'degradation' && it.concepts.degradation.name}}
+{{=it.concepts.artifact.extras?.formats ? '**Formats:** ' + it.helpers.formatList(it.concepts.artifact.extras.formats) : ''}}
+
+{{=it.concepts.degradation.name ? `
+### ` + it.concepts.degradation.name + `
+
 What naturally degrades or accumulates over time without attention.
 
-{{?it.concepts.degradation.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.degradation.extras.synonyms)}}
-{{/}}
+` + (it.concepts.degradation.description || '') + `
 
-{{?it.concepts.degradation.extras.sources}}
-**Sources:**
-{{~it.concepts.degradation.extras.sources :source}}
-- {{=source}}
-{{~}}
-{{/}}
-{{/}}
+` + (it.concepts.degradation.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.degradation.extras.synonyms) : '') + `
 
-{{?key === 'verification' && it.concepts.verification.name}}
+` + (it.concepts.degradation.extras?.sources ? '**Sources:** ' + it.helpers.formatList(it.concepts.degradation.extras.sources) : '') : ''}}
+
+{{=it.concepts.verification.name ? `
+### ` + it.concepts.verification.name + `
+
 How you know work is complete and correct.
 
-{{?it.concepts.verification.extras.synonyms}}
-**Also known as:** {{=it.helpers.formatList(it.concepts.verification.extras.synonyms)}}
-{{/}}
+` + (it.concepts.verification.description || '') + `
 
-{{?it.concepts.verification.extras.methods}}
-**Verification Methods:**
-{{~it.concepts.verification.extras.methods :method}}
-- {{=method}}
-{{~}}
-{{/}}
+` + (it.concepts.verification.extras?.synonyms ? '**Also known as:** ' + it.helpers.formatList(it.concepts.verification.extras.synonyms) : '') + `
 
-{{?it.concepts.verification.extras.frequency}}
-**Frequency:** {{=it.concepts.verification.extras.frequency}}
-{{/}}
-{{/}}
-{{/}}
-{{~}}
+` + (it.concepts.verification.extras?.methods ? '**Verification Methods:** ' + it.helpers.formatList(it.concepts.verification.extras.methods) : '') + `
+
+` + (it.concepts.verification.extras?.frequency ? '**Frequency:** ' + it.concepts.verification.extras.frequency : '') : ''}}
 
 ## Usage
 

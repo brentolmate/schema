@@ -6,18 +6,7 @@
 
 ## Phases
 
-{{?it.concepts.phase.extras.ordering}}
-Work in the {{=it.domain.name}} methodology progresses through these phases:
-
-| Phase | Description | Status |
-|-------|-------------|--------|
-{{~it.concepts.phase.extras.ordering :phaseName}}
-| {{=phaseName}} | | {{=loop.index === 1 ? 'Active' : 'Pending'}} |
-{{~}}
-
-{{else}}
-Work in the {{=it.domain.name}} methodology flows through the **{{=it.concepts.phase.name}}** stage.
-{{/}}
+{{=it.concepts.phase.extras?.ordering ? 'Work in the ' + it.domain.name + ' methodology progresses through these phases:\n\n| Phase | Description | Status |\n|-------|-------------|--------|\n' + it.concepts.phase.extras.ordering.map((p, i) => '| ' + p + ' | | ' + (i === 0 ? 'Active' : 'Pending') + ' |').join('\n') : 'Work in the ' + it.domain.name + ' methodology flows through the **' + it.concepts.phase.name + '** stage.'}}
 
 ## Progress
 
@@ -41,25 +30,9 @@ Work in the {{=it.domain.name}} methodology flows through the **{{=it.concepts.p
 
 ## {{=it.concepts.artifact.name}} Outputs
 
-{{?it.concepts.artifact.extras.formats}}
-This methodology produces {{=it.concepts.artifact.name.toLowerCase()}} in these formats:
+{{=it.concepts.artifact.extras?.formats ? 'This methodology produces ' + it.concepts.artifact.name.toLowerCase() + ' in these formats:\n\n' + it.concepts.artifact.extras.formats.map(f => '- ' + f).join('\n') : ''}}
 
-{{~it.concepts.artifact.extras.formats :format}}
-- {{=format}}
-{{~}}
-{{/}}
-
-{{?it.concepts.degradation.name}}
-## Managing {{=it.concepts.degradation.name}}
-
-{{?it.concepts.degradation.extras.sources}}
-Sources of {{=it.concepts.degradation.name.toLowerCase()}} to monitor:
-
-{{~it.concepts.degradation.extras.sources :source}}
-- {{=source}}
-{{~}}
-{{/}}
-{{/}}
+{{=it.concepts.degradation.name ? '\n## Managing ' + it.concepts.degradation.name + '\n\n' + (it.concepts.degradation.extras?.sources ? 'Sources of ' + it.concepts.degradation.name.toLowerCase() + ' to monitor:\n\n' + it.concepts.degradation.extras.sources.map(s => '- ' + s).join('\n') : '') : ''}}
 
 ---
 *Roadmap for {{=it.domain.name}} methodology*

@@ -14,76 +14,25 @@ The {{=it.domain.name}} methodology requires:
 
 3. **{{=it.concepts.phase.name}} Progression**
    - Work should follow the defined workflow stages
-   - {{?it.concepts.phase.extras.ordering}}Sequence: {{=it.concepts.phase.extras.ordering.join(' → ')}}{{/}}
+   - {{=it.concepts.phase.extras?.ordering ? 'Sequence: ' + it.concepts.phase.extras.ordering.join(' → ') : ''}}
 
 4. **{{=it.concepts.artifact.name}} Production**
    - Persistent {{=it.helpers.pluralize(it.concepts.artifact.name.toLowerCase())}} must be produced
-   - {{?it.concepts.artifact.extras.formats}}Valid formats: {{=it.helpers.formatList(it.concepts.artifact.extras.formats)}}
+   - {{=it.concepts.artifact.extras?.formats ? 'Valid formats: ' + it.helpers.formatList(it.concepts.artifact.extras.formats) : ''}}
 
 ## {{=it.concepts.project.name}} Requirements
 
-{{?it.concepts.unit.extras.completionCriteria}}
-### {{=it.concepts.unit.name}} Completion Criteria
+{{=it.concepts.unit.extras?.completionCriteria ? '### ' + it.concepts.unit.name + ' Completion Criteria\n\nEach ' + it.concepts.unit.name.toLowerCase() + ' must meet these criteria:\n\n' + it.concepts.unit.extras.completionCriteria.map(c => '- ' + c).join('\n') : ''}}
 
-Each {{=it.concepts.unit.name.toLowerCase()}} must meet these criteria:
-
-{{~it.concepts.unit.extras.completionCriteria :criterion}}
-- {{=criterion}}
-{{~}}
-{{/}}
-
-{{?it.concepts.artifact.extras.formats}}
-### {{=it.concepts.artifact.name}} Standards
-
-{{=it.concepts.artifact.name}} must follow these format standards:
-
-{{~it.concepts.artifact.extras.formats :format}}
-- {{=format}}
-{{~}}
-{{/}}
-{{/}}
+{{=it.concepts.artifact.extras?.formats ? '### ' + it.concepts.artifact.name + ' Standards\n\n' + it.concepts.artifact.name + ' must follow these format standards:\n\n' + it.concepts.artifact.extras.formats.map(f => '- ' + f).join('\n') : ''}}
 
 ## Verification Requirements
 
-{{?it.concepts.verification.name}}
-### {{=it.concepts.verification.name}} Standards
-
-Quality is ensured through {{=it.concepts.verification.name.toLowerCase()}}.
-
-{{?it.concepts.verification.extras.methods}}
-**Required Methods:**
-{{~it.concepts.verification.extras.methods :method}}
-- {{=method}}
-{{~}}
-{{/}}
-
-{{?it.concepts.verification.extras.frequency}}
-**Frequency:** {{=it.concepts.verification.extras.frequency}}
-{{/}}
-
-{{else}}
-### Quality Standards
-
-All {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}} must be verified as complete before proceeding to the next phase.
-{{/}}
+{{=it.concepts.verification.name ? '### ' + it.concepts.verification.name + ' Standards\n\nQuality is ensured through ' + it.concepts.verification.name.toLowerCase() + '.\n\n' + (it.concepts.verification.extras?.methods ? '**Required Methods:**\n' + it.concepts.verification.extras.methods.map(m => '- ' + m).join('\n') : '') + (it.concepts.verification.extras?.frequency ? '\n**Frequency:** ' + it.concepts.verification.extras.frequency : '') : '### Quality Standards\n\nAll ' + it.helpers.pluralize(it.concepts.unit.name.toLowerCase()) + ' must be verified as complete before proceeding to the next phase.'}}
 
 ## {{=it.concepts.degradation.name}} Prevention
 
-{{?it.concepts.degradation.name}}
-To prevent accumulation of {{=it.concepts.degradation.name.toLowerCase()}}:
-
-{{?it.concepts.degradation.extras.sources}}
-{{~it.concepts.degradation.extras.sources :source}}
-- {{=source}}
-{{~}}
-{{/}}
-
-{{else}}
-To maintain quality and prevent issues:
-- Regular review of all {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}
-- Clear completion criteria before starting work
-- Verification of outputs before proceeding
-{{/}}
+{{=it.concepts.degradation.name ? 'To prevent accumulation of ' + it.concepts.degradation.name.toLowerCase() + ':\n\n' + (it.concepts.degradation.extras?.sources ? it.concepts.degradation.extras.sources.map(s => '- ' + s).join('\n') : '') + '\n' : 'To maintain quality and prevent issues:\n- Regular review of all ' + it.helpers.pluralize(it.concepts.unit.name.toLowerCase()) + '\n- Clear completion criteria before starting work\n- Verification of outputs before proceeding\n'}}
 
 ---
 *Requirements for {{=it.domain.name}} methodology*

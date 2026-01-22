@@ -20,7 +20,6 @@ export interface TemplateEngineOptions {
 export declare class TemplateEngine {
     private cache;
     private eta;
-    private partialsPath;
     private templateDir;
     private partialsConfigured;
     constructor(templateDir?: string);
@@ -42,7 +41,10 @@ export declare class TemplateEngine {
     renderSync(templatePath: string, data: Record<string, unknown>): string;
     /**
      * Configures partial templates for includes
-     * Reads files from partials directory and registers them
+     *
+     * Note: Eta loads partials automatically from the views/partials directory
+     * when using {{> partialName }} syntax. We don't need to manually register them.
+     * This method exists for future custom partial loading needs.
      */
     configurePartials(): void;
     /**
