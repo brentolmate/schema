@@ -1,0 +1,51 @@
+## Core Concepts
+
+{{~it.concepts :concept}}
+### {{=concept.name}}
+
+{{?concept.description}}
+{{=concept.description}}
+{{/}}
+
+{{?concept.extras.synonyms}}
+**Synonyms:** {{=it.helpers.formatList(concept.extras.synonyms)}}
+{{/}}
+
+{{?concept.extras.completionCriteria}}
+**Completion Criteria:**
+{{~concept.extras.completionCriteria :criterion}}
+- {{=criterion}}
+{{~}}
+{{/}}
+
+{{?concept.extras.ordering}}
+**Typical Sequence:**
+{{=concept.extras.ordering.join(' → ')}}
+{{/}}
+
+{{?concept.extras.formats}}
+**Formats:**
+{{~concept.extras.formats :format}}
+- {{=format}}
+{{~}}
+{{/}}
+
+{{?concept.extras.sources}}
+**Sources/Symptoms:**
+{{~concept.extras.sources :source}}
+- {{=source}}
+{{~}}
+{{/}}
+
+{{?concept.extras.methods}}
+**Verification Methods:**
+{{~concept.extras.methods :method}}
+- {{=method}}
+{{~}}
+{{/}}
+
+{{?concept.extras.frequency}}
+**Frequency:** {{=concept.extras.frequency}}
+{{/}}
+
+{{~}}

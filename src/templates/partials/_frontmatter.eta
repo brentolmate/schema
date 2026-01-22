@@ -1,0 +1,9 @@
+---
+{{?it.name}}name: {{=it.name}}{{/}}
+{{?it.description}}description: {{=it.description}}{{/}}
+{{?it.additionalContext}}additionalContext: {{=it.additionalContext}}{{/}}
+{{?it.tools}}tools: {{=it.tools.join(', ')}}{{/}}
+{{?it.model}}model: {{=it.model}}{{/}}
+{{?it.phase}}phase: {{=it.phase}}{{/}}
+{{?it.scope}}scope: {{=it.scope}}{{/}}
+---
