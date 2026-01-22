@@ -25,10 +25,6 @@ const KNOWN_TOOLS = [
   'BrowserActions',
 ] as const;
 
-/**
- * Valid model identifiers for agents
- */
-const VALID_MODELS = ['inherit', ...KNOWN_TOOLS] as const;
 
 /**
  * Creates a validation error
