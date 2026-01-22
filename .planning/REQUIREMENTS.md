@@ -16,20 +16,20 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Template System
 
-- [ ] **TMPL-01**: System uses Eta 3.x template engine for code generation
-- [ ] **TMPL-02**: Templates support variable interpolation
-- [ ] **TMPL-03**: Templates support partial/component includes for composition
-- [ ] **TMPL-04**: Templates support basic logic (conditionals, loops)
+- [x] **TMPL-01**: System uses Eta 3.x template engine for code generation
+- [x] **TMPL-02**: Templates support variable interpolation
+- [x] **TMPL-03**: Templates support partial/component includes for composition
+- [x] **TMPL-04**: Templates support basic logic (conditionals, loops)
 - [ ] **TMPL-05**: System provides hybrid generation (templates for structure + LLM for domain content)
-- [ ] **TMPL-06**: Template output produces valid Claude Code YAML frontmatter
+- [x] **TMPL-06**: Template output produces valid Claude Code YAML frontmatter
 
 ### Generation
 
-- [ ] **GEN-01**: System generates SKILL.md with valid YAML frontmatter
-- [ ] **GEN-02**: System generates subagent definitions with scoped tool permissions
-- [ ] **GEN-03**: System generates hook JSON files (session-start, post-tool-use, verification gates)
-- [ ] **GEN-04**: System generates state file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md)
-- [ ] **GEN-05**: System generates unit-level templates (CONTEXT.md, PLAN.md, SUMMARY.md)
+- [x] **GEN-01**: System generates SKILL.md with valid YAML frontmatter
+- [x] **GEN-02**: System generates subagent definitions with scoped tool permissions
+- [x] **GEN-03**: System generates hook JSON files (session-start, post-tool-use, verification gates)
+- [x] **GEN-04**: System generates state file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md)
+- [x] **GEN-05**: System generates unit-level templates (CONTEXT.md, PLAN.md, SUMMARY.md)
 - [ ] **GEN-06**: System extracts and uses domain-specific vocabulary
 - [ ] **GEN-07**: System generates domain-specific verification criteria
 - [x] **GEN-08**: System models degradation (how methodology breaks down over time)
@@ -116,20 +116,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DISC-02 | Phase 1 | Complete |
 | DISC-03 | Phase 1 | Complete |
 | DISC-04 | Phase 1 | Complete |
-| TMPL-01 | Phase 2 | Pending |
-| TMPL-02 | Phase 2 | Pending |
-| TMPL-03 | Phase 2 | Pending |
-| TMPL-04 | Phase 2 | Pending |
+| TMPL-01 | Phase 2 | Complete |
+| TMPL-02 | Phase 2 | Complete |
+| TMPL-03 | Phase 2 | Complete |
+| TMPL-04 | Phase 2 | Complete |
 | TMPL-05 | Phase 3 | Pending |
-| TMPL-06 | Phase 2 | Pending |
-| GEN-01 | Phase 2 | Pending |
-| GEN-02 | Phase 2 | Pending |
-| GEN-03 | Phase 2 | Pending |
-| GEN-04 | Phase 2 | Pending |
-| GEN-05 | Phase 2 | Pending |
+| TMPL-06 | Phase 2 | Complete |
+| GEN-01 | Phase 2 | Complete |
+| GEN-02 | Phase 2 | Complete |
+| GEN-03 | Phase 2 | Complete |
+| GEN-04 | Phase 2 | Complete |
+| GEN-05 | Phase 2 | Complete |
 | GEN-06 | Phase 3 | Pending |
 | GEN-07 | Phase 3 | Pending |
-| GEN-08 | Phase 1 | Pending |
+| GEN-08 | Phase 1 | Complete |
 | GEN-09 | Phase 4 | Pending |
 | VALD-01 | Phase 4 | Pending |
 | VALD-02 | Phase 4 | Pending |
