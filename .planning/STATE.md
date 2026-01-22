@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 2 of 6 (Templates & Structural Generation)
-Plan: 3 of 4 in current phase
-Status: Wave 2 in progress
-Last activity: 2026-01-22 — Completed 02-03-PLAN.md (Validators + generators)
+Plan: 4 of 4 in current phase
+Status: Wave 3 complete
+Last activity: 2026-01-22 — Completed 02-04-PLAN.md (CLI generate command + orchestrator)
 
-Progress: [██████████████████░░░░░░░░] 30% (Phase 1 complete, 3/6 Phase 2 plans complete)
+Progress: [████████████████████████] 50% (Phase 1 complete, 4/4 Phase 2 plans complete)
 
 ## Performance Metrics
 
@@ -83,6 +83,14 @@ Recent decisions affecting current work:
 - Error collection pattern: Continue generating all files, collect all errors, return aggregated result
 - State file validation is basic (YAML parseable only, not strict schema)
 
+**Plan 02-04 Decisions (2026-01-22):**
+- Eta template engine chosen with custom {{ }} delimiters to avoid YAML conflicts
+- Template syntax must be valid JavaScript, not Handlebars-like {{? }} conditionals
+- Dry-run uses temp directory then transforms paths for cleaner implementation
+- File tree visualization with ├── └── symbols provides clear output
+- Error formatting grouped by file improves debuggability
+- Orchestrator pattern separates IR loading, rendering, and file writing concerns
+
 ### Pending Todos
 
 None yet.
@@ -94,9 +102,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-22
-Stopped at: Completed 02-03-PLAN.md (Validators + generators)
+Stopped at: Completed 02-04-PLAN.md (CLI generate command + orchestrator)
 Resume file: None
-Next: Continue Phase 2 - CLI generate command + orchestrator (02-04)
+Next: Phase 3 - Final review and integration testing
 
 ## Phase 1 Plans Created
 
@@ -116,4 +124,4 @@ Next: Continue Phase 2 - CLI generate command + orchestrator (02-04)
 | 02-01 | 1 | yes | Template rendering infrastructure | Complete |
 | 02-02 | 2 | yes | Template files (SKILL.md, state files, hooks) | Complete |
 | 02-03 | 2 | yes | Validators + generators | Complete |
-| 02-04 | 3 | no | CLI generate command + orchestrator | Pending |
+| 02-04 | 3 | no | CLI generate command + orchestrator | Complete |
