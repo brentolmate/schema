@@ -20,17 +20,20 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@inquirer/checkbox": "^5.0.4",
+    "@inquirer/prompts": "^8.2.0",
     "commander": "^12.1.0",
-    "inquirer": "^9.3.7",
-    "yaml": "^2.7.0",
     "eta": "^3.5.0",
-    "gray-matter": "^4.0.3"
+    "gray-matter": "^4.0.3",
+    "inquirer": "^9.3.7",
+    "yaml": "^2.7.0"
   },
   "devDependencies": {
-    "typescript": "^5.8.0",
-    "@types/node": "^20.17.12",
     "@types/inquirer": "^9.0.8",
-    "tsx": "^4.19.2"
+    "@types/node": "^20.17.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.0"
   },
   "engines": {
     "node": ">=20.0.0"

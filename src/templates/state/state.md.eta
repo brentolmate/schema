@@ -1,0 +1,46 @@
+# Project State
+
+## Current Position
+
+Phase: {{=it.concepts.phase.name}}
+Status: Active
+Last activity: {{=new Date().toISOString().split('T')[0]}}
+
+## {{=it.concepts.project.name}} Concepts
+
+Reference to extracted concepts for {{=it.domain.name}} domain:
+
+| Concept | Name | Description |
+|---------|------|-------------|
+| Project | {{=it.concepts.project.name}} | {{=it.concepts.project.description || 'Container for work'}} |
+| Unit | {{=it.concepts.unit.name}} | {{=it.concepts.unit.description || 'Atomic work unit'}} |
+| Phase | {{=it.concepts.phase.name}} | {{=it.concepts.phase.description || 'Workflow stage'}} |
+| Artifact | {{=it.concepts.artifact.name}} | {{=it.concepts.artifact.description || 'Persistent output'}} |
+{{?it.concepts.degradation.name}}
+| Degradation | {{=it.concepts.degradation.name}} | {{=it.concepts.degradation.description || 'What degrades over time'}} |
+{{/}}
+{{?it.concepts.verification.name}}
+| Verification | {{=it.concepts.verification.name}} | {{=it.concepts.verification.description || 'How you know it is correct'}} |
+{{/}}
+
+## Session Continuity
+
+### Active {{=it.concepts.unit.name}}
+
+Current focus: [Describe current {{=it.concepts.unit.name.toLowerCase()}}]
+
+### Completed {{=it.helpers.pluralize(it.concepts.unit.name)}}
+
+- [List completed {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}]
+
+### Upcoming {{=it.helpers.pluralize(it.concepts.unit.name)}}
+
+- [List planned {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}]
+
+### Resume File
+
+To continue this session, reference the relevant CONTEXT.md for the current {{=it.concepts.unit.name}}.
+
+---
+*State file for {{=it.domain.name}} methodology*
+*Last updated: {{=new Date().toISOString().split('T')[0]}}*
