@@ -14,11 +14,12 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import type { DomainModelIR } from '../interview/types.js';
 import type { TemplateEngine } from './engine.js';
-import type { GenerationResult, GenerationError, ExtendedOrchestratorOptions } from './types.js';
+import type { GenerationResult, GenerationError, ExtendedOrchestratorOptions, EnrichedViewModel } from './types.js';
 import { loadDomainModel } from '../utils/fs.js';
 import { TemplateEngine as DefaultTemplateEngine } from './engine.js';
-import { generateAll } from './generators/index.js';
+import { generateAll, generateAllWithContent } from './generators/index.js';
 import { generateDomainContent } from './content/index.js';
+import { toEnrichedViewModel } from './view-model.js';
 
 /**
  * Generation orchestrator options
@@ -71,24 +72,23 @@ export class GenerationOrchestrator {
       : await this.ensureOutputDirectory(domain);
 
     // Generate LLM content if useContent is enabled
+    let enrichedViewModel: EnrichedViewModel | undefined;
     if (this.options.useContent) {
       try {
         this.options.onContentProgress?.('Generating domain-specific content...');
-        await generateDomainContent(ir);
+        const llmContent = await generateDomainContent(ir);
         this.options.onContentProgress?.('Enriching templates with LLM content...');
-        // Note: Content is generated but not yet used by generators.
-        // Future enhancement will pass enriched ViewModel to generators.
+        enrichedViewModel = toEnrichedViewModel(ir, llmContent);
       } catch (error) {
         console.warn('LLM content generation failed, falling back to template-only mode:', error);
         // Continue with template-only generation
       }
     }
 
-    // Note: Currently generators use toViewModel() internally.
-    // When useContent is true, we'd need to update generators to accept EnrichedViewModel.
-    // For now, we still call generateAll() which uses template-only mode.
-    // Future enhancement: pass enriched ViewModel to generators.
-    const result = await generateAll(ir, this.engine, outputDir);
+    // Generate files using enriched view model if content was generated, otherwise use standard generation
+    const result = enrichedViewModel
+      ? await generateAllWithContent(ir, this.engine, outputDir, enrichedViewModel)
+      : await generateAll(ir, this.engine, outputDir);
 
     // For dry-run, transform the generated file paths to show relative names
     // instead of the temp directory paths
