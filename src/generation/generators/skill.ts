@@ -47,10 +47,10 @@ export async function generateSkillFile(
 
   try {
     // Transform IR to ViewModel
-    const viewModel = toViewModel(ir);
+    const viewModel = toViewModel(ir) as unknown as Record<string, unknown>;
 
     // Render template
-    const rendered = engine.render('skills/skill.md.eta', viewModel);
+    const rendered = await engine.render('skills/skill.md.eta', viewModel);
 
     // Validate output
     const validationErrors = validateSkillFrontmatter(rendered);

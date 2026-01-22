@@ -62,7 +62,7 @@ export async function generateAgentFiles(
 
   try {
     // Transform IR to ViewModel
-    const viewModel = toViewModel(ir);
+    const viewModel = toViewModel(ir) as unknown as Record<string, unknown>;
 
     // Determine agent definitions from phase ordering
     const phaseOrdering = ir.concepts.phase.ordering;
@@ -83,7 +83,7 @@ export async function generateAgentFiles(
     for (const agent of agents) {
       try {
         // Prepare agent-specific view model
-        const agentViewModel = {
+        const agentViewModel: Record<string, unknown> = {
           ...viewModel,
           agent: {
             name: agent.name,
@@ -92,7 +92,7 @@ export async function generateAgentFiles(
         };
 
         // Render template
-        const rendered = engine.render('agents/agent.md.eta', agentViewModel);
+        const rendered = await engine.render('agents/agent.md.eta', agentViewModel);
 
         // Validate output
         const validationErrors = validateAgentFrontmatter(rendered);

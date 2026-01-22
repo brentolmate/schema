@@ -47,10 +47,10 @@ export async function generateHookFile(
 
   try {
     // Transform IR to ViewModel
-    const viewModel = toViewModel(ir);
+    const viewModel = toViewModel(ir) as unknown as Record<string, unknown>;
 
     // Render template
-    const rendered = engine.render('hooks/hook.json.eta', viewModel);
+    const rendered = await engine.render('hooks/hook.json.eta', viewModel);
 
     // Validate output
     const validationErrors = validateHookJson(rendered);

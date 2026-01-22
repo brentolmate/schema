@@ -69,7 +69,7 @@ export async function generateStateFiles(
 
   try {
     // Transform IR to ViewModel
-    const viewModel = toViewModel(ir);
+    const viewModel = toViewModel(ir) as unknown as Record<string, unknown>;
 
     // Ensure output directory exists
     if (!existsSync(outputDir)) {
@@ -80,7 +80,7 @@ export async function generateStateFiles(
     for (const { template, output, validate } of STATE_TEMPLATES) {
       try {
         // Render template
-        const rendered = engine.render(template, viewModel);
+        const rendered = await engine.render(template, viewModel);
 
         // Basic YAML validation if enabled (just check parseable)
         if (validate) {
