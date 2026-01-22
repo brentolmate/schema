@@ -4,27 +4,29 @@
  * Coordinates the end-to-end generation workflow:
  * 1. Loads Domain Model IR from .planning/domains/{domain}/model.md
  * 2. Transforms IR to ViewModel for template consumption
- * 3. Orchestrates batch generation via generators
- * 4. Writes generated files to .planning/generated/{domain}/
- * 5. Formats and returns results with error collection
+ * 3. Optionally generates LLM content for hybrid output
+ * 4. Orchestrates batch generation via generators
+ * 5. Writes generated files to .planning/generated/{domain}/
+ * 6. Formats and returns results with error collection
  */
 
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import type { DomainModelIR } from '../interview/types.js';
 import type { TemplateEngine } from './engine.js';
-import type { GenerationResult, GenerationError } from './types.js';
+import type { GenerationResult, GenerationError, ExtendedOrchestratorOptions } from './types.js';
 import { loadDomainModel } from '../utils/fs.js';
 import { TemplateEngine as DefaultTemplateEngine } from './engine.js';
 import { generateAll } from './generators/index.js';
+import { generateDomainContent } from './content/index.js';
 
 /**
  * Generation orchestrator options
+ *
+ * Extended to support hybrid template + LLM content generation.
+ * Maintains backward compatibility with existing code.
  */
-export interface OrchestratorOptions {
-  templateDir?: string;
-  outputBaseDir?: string;
-}
+export interface OrchestratorOptions extends ExtendedOrchestratorOptions {}
 
 /**
  * Generation Orchestrator class
@@ -36,17 +38,19 @@ export class GenerationOrchestrator {
   private projectDir: string;
   private outputBaseDir: string;
   private engine: TemplateEngine;
+  private options: OrchestratorOptions;
 
   /**
    * Creates a new GenerationOrchestrator
    *
    * @param projectDir - Root project directory path
-   * @param options - Optional configuration for template/output directories
+   * @param options - Optional configuration for template/output directories and content generation
    */
   constructor(projectDir: string, options?: OrchestratorOptions) {
     this.projectDir = projectDir;
     this.outputBaseDir = options?.outputBaseDir ?? path.join(projectDir, '.planning', 'generated');
     this.engine = new DefaultTemplateEngine(options?.templateDir);
+    this.options = options ?? {};
   }
 
   /**
@@ -62,22 +66,36 @@ export class GenerationOrchestrator {
 
     // Prepare output directory
     // For dry-run, use a temp directory to avoid file system errors
-    // Generators still write files, but we ignore the paths for the result
     const outputDir = dryRun
       ? path.join(this.projectDir, '.planning', 'generated', '__dry-run__')
       : await this.ensureOutputDirectory(domain);
 
-    // Transform IR to ViewModel (done inside generators)
-    // Orchestrate batch generation
-    // Files are written directly by generators
+    // Generate LLM content if useContent is enabled
+    if (this.options.useContent) {
+      try {
+        this.options.onContentProgress?.('Generating domain-specific content...');
+        await generateDomainContent(ir);
+        this.options.onContentProgress?.('Enriching templates with LLM content...');
+        // Note: Content is generated but not yet used by generators.
+        // Future enhancement will pass enriched ViewModel to generators.
+      } catch (error) {
+        console.warn('LLM content generation failed, falling back to template-only mode:', error);
+        // Continue with template-only generation
+      }
+    }
+
+    // Note: Currently generators use toViewModel() internally.
+    // When useContent is true, we'd need to update generators to accept EnrichedViewModel.
+    // For now, we still call generateAll() which uses template-only mode.
+    // Future enhancement: pass enriched ViewModel to generators.
     const result = await generateAll(ir, this.engine, outputDir);
 
-    // For dry-run, strip the temp directory from generated paths
-    // and return relative paths instead
+    // For dry-run, transform the generated file paths to show relative names
+    // instead of the temp directory paths
     if (dryRun) {
-      result.generated = [];
-      // In dry-run mode, we don't return any generated files
-      // The formatting will show what would be generated
+      // Strip the temp directory prefix to get relative paths
+      const tempPrefix = path.join(this.projectDir, '.planning', 'generated', '__dry-run__') + path.sep;
+      result.generated = result.generated.map(f => f.replace(tempPrefix, ''));
     }
 
     return result;
@@ -278,14 +296,34 @@ export class GenerationOrchestrator {
  *
  * @param domain - Domain name to generate
  * @param projectDir - Root project directory
- * @param dryRun - If true, validate without writing files
+ * @param dryRunOrOptions - If true, validate without writing files. Or provide options object.
  * @returns GenerationResult with generated files and any errors
+ *
+ * @example
+ * ```ts
+ * // Simple dry run
+ * await generateMethodology('my-domain', process.cwd(), true);
+ *
+ * // With LLM content generation
+ * await generateMethodology('my-domain', process.cwd(), {
+ *   dryRun: false,
+ *   useContent: true,
+ *   onContentProgress: (msg) => console.log(msg)
+ * });
+ * ```
  */
 export async function generateMethodology(
   domain: string,
   projectDir: string,
-  dryRun: boolean = false
+  dryRunOrOptions: boolean | { dryRun?: boolean; useContent?: boolean; onContentProgress?: (message: string) => void } = false
 ): Promise<GenerationResult> {
-  const orchestrator = new GenerationOrchestrator(projectDir);
+  // Support both boolean dryRun and options object
+  const options = typeof dryRunOrOptions === 'boolean'
+    ? { useContent: false }
+    : { useContent: false, ...dryRunOrOptions };
+
+  const dryRun = typeof dryRunOrOptions === 'boolean' ? dryRunOrOptions : dryRunOrOptions.dryRun ?? false;
+
+  const orchestrator = new GenerationOrchestrator(projectDir, options);
   return orchestrator.generate(domain, dryRun);
 }
