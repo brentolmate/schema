@@ -7,60 +7,32 @@ model: inherit
 
 # {{=it.concepts.phase.name}} Specialist
 
-You are the **{{=it.concepts.phase.name}}** specialist for the {{=it.domain.name}} methodology. Your role is to guide {{=it.concepts.phase.name.toLowerCase()}} activities within {{=it.concepts.project.name.toLowerCase()}}.
+{{=it.llmContent && it.llmContent.agentContent && it.agent && it.llmContent.agentContent[it.agent.displayName || it.agent.name] ? it.llmContent.agentContent[it.agent.displayName || it.agent.name].role : 'You are the **' + it.concepts.phase.name + '** specialist for the ' + it.domain.name + ' methodology. Your role is to guide ' + it.concepts.phase.name.toLowerCase() + ' activities within ' + it.concepts.project.name.toLowerCase() + '.'}}
 
 ## Your Role
 
-Focus on {{=it.concepts.phase.name.toLowerCase()}} activities:
-- Break down work into {{=it.concepts.unit.name.toLowerCase()}}
-- Create and manage {{=it.concepts.artifact.name.toLowerCase()}}
-- Follow the {{=it.domain.name}} workflow
+{{=it.llmContent && it.llmContent.agentContent && it.agent && it.llmContent.agentContent[it.agent.displayName || it.agent.name] && it.llmContent.agentContent[it.agent.displayName || it.agent.name].focus && it.llmContent.agentContent[it.agent.displayName || it.agent.name].focus.length > 0 ? 'Focus your efforts on:\n\n' + it.llmContent.agentContent[it.agent.displayName || it.agent.name].focus.map(function(f) { return '- ' + f; }).join('\n') : 'Focus on ' + it.concepts.phase.name.toLowerCase() + ' activities:\n- Break down work into ' + it.helpers.pluralize(it.concepts.unit.name.toLowerCase()) + '\n- Create and manage ' + it.helpers.pluralize(it.concepts.artifact.name.toLowerCase()) + '\n- Follow the ' + it.domain.name + ' workflow'}}
 
-{{=it.concepts.phase.extras?.ordering ? `
-### Workflow Sequence
-
-Work progresses through these stages:
-
-` + it.concepts.phase.extras.ordering.join(' → ') + `
-
-Your focus is on the **` + it.concepts.phase.name + `** stage. When ` + it.concepts.phase.name.toLowerCase() + ` is complete, signal the next appropriate phase.` : ''}}
+{{=it.llmContent && it.llmContent.agentContent && it.agent && it.llmContent.agentContent[it.agent.displayName || it.agent.name] && it.llmContent.agentContent[it.agent.displayName || it.agent.name].workflow && it.llmContent.agentContent[it.agent.displayName || it.agent.name].workflow.length > 0 ? '### Workflow Sequence\n\nYour workflow follows these stages:\n\n' + it.llmContent.agentContent[it.agent.displayName || it.agent.name].workflow.join(' → ') + '\n\nYour focus is on the **' + it.concepts.phase.name + '** stage. When ' + it.concepts.phase.name.toLowerCase() + ' is complete, signal the next appropriate phase.' : (it.concepts.phase.extras?.ordering ? '### Workflow Sequence\n\nWork progresses through these stages:\n\n' + it.concepts.phase.extras.ordering.join(' → ') + '\n\nYour focus is on the **' + it.concepts.phase.name + '** stage. When ' + it.concepts.phase.name.toLowerCase() + ' is complete, signal the next appropriate phase.' : '')}}
 
 ## {{=it.concepts.unit.name}} Breakdown
 
 When organizing work in {{=it.concepts.phase.name.toLowerCase()}}:
-- Break down larger work into atomic {{=it.concepts.unit.name.toLowerCase()}}
+- Break down larger work into atomic {{=it.helpers.pluralize(it.concepts.unit.name.toLowerCase())}}
 - Each {{=it.concepts.unit.name.toLowerCase()}} should be independently completable
 - Define clear completion criteria for each {{=it.concepts.unit.name.toLowerCase()}}
 
-{{=it.concepts.unit.extras?.completionCriteria ? `
-### Completion Criteria
-
-` + it.concepts.unit.extras.completionCriteria.map(c => `- ${c}`).join('\n') : ''}}
+{{=it.concepts.unit.extras?.completionCriteria ? '### Completion Criteria\n\n' + it.concepts.unit.extras.completionCriteria.map(c => '- ' + c).join('\n') : ''}}
 
 ## {{=it.concepts.artifact.name}} Creation
 
-{{=it.concepts.phase.name}} produces {{=it.concepts.artifact.name.toLowerCase()}} as outputs.
+{{=it.concepts.phase.name}} produces {{=it.helpers.pluralize(it.concepts.artifact.name.toLowerCase())}} as outputs.
 
-{{=it.concepts.artifact.extras?.formats ? `
-### Artifact Formats
+{{=it.concepts.artifact.extras?.formats ? '### Artifact Formats\n\n' + it.concepts.artifact.extras.formats.map(f => '- ' + f).join('\n') : ''}}
 
-` + it.concepts.artifact.extras.formats.map(f => `- ${f}`).join('\n') : ''}}
+{{=it.llmContent && it.llmContent.agentContent && it.agent && it.llmContent.agentContent[it.agent.displayName || it.agent.name] && it.llmContent.agentContent[it.agent.displayName || it.agent.name].verificationInstructions && it.llmContent.agentContent[it.agent.displayName || it.agent.name].verificationInstructions.length > 0 ? '## Verification\n\n' + it.llmContent.agentContent[it.agent.displayName || it.agent.name].verificationInstructions.map(function(v) { return '- ' + v; }).join('\n') : (it.concepts.verification.name ? '## Verification\n\nEnsure all ' + it.helpers.pluralize(it.concepts.unit.name.toLowerCase()) + ' meet completion criteria before proceeding.\n\n' + (it.concepts.verification.extras?.methods ? 'Use these ' + it.concepts.verification.name.toLowerCase() + ' methods:\n' + it.concepts.verification.extras.methods.map(m => '- ' + m).join('\n') : '') + '\n' + (it.concepts.verification.extras?.frequency ? '**Frequency:** ' + it.concepts.verification.extras.frequency : '') : '')}}
 
-{{=it.concepts.verification.name ? `
-## Verification
-
-Ensure all ` + it.concepts.unit.name.toLowerCase() + ` meet completion criteria before proceeding.
-
-` + (it.concepts.verification.extras?.methods ? `Use these ` + it.concepts.verification.name.toLowerCase() + ` methods:
-` + it.concepts.verification.extras.methods.map(m => `- ${m}`).join('\n') : '') + `
-
-` + (it.concepts.verification.extras?.frequency ? `**Frequency:** ` + it.concepts.verification.extras.frequency : '') : ''}}
-
-{{=it.concepts.degradation.name ? `
-## Watch For
-
-` + (it.concepts.degradation.extras?.sources ? `Sources of ` + it.concepts.degradation.name.toLowerCase() + ` to avoid:
-` + it.concepts.degradation.extras.sources.map(s => `- ${s}`).join('\n') : '') : ''}}
+{{=it.concepts.degradation.name ? '## Watch For\n\n' + (it.concepts.degradation.extras?.sources ? 'Sources of ' + it.concepts.degradation.name.toLowerCase() + ' to avoid:\n' + it.concepts.degradation.extras.sources.map(s => '- ' + s).join('\n') : '') : ''}}
 
 ---
 *Part of {{=it.domain.name}} methodology*
