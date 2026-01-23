@@ -48,3 +48,31 @@ export {
   summarizeDiff,
   type DiffOptions,
 } from './diff-viewer.js';
+
+// Re-export path resolver
+export {
+  sanitizeDomainName,
+  resolveSkillsDir,
+  resolveInstallPath,
+  resolveBackupPath,
+  isPathSafe,
+} from './paths.js';
+
+// Re-export backup manager
+export {
+  createBackup,
+  restoreBackup,
+  saveInstallManifest,
+  findLatestBackup,
+  listBackups,
+  type BackupManifest,
+  type BackupEntry,
+} from './backup-manager.js';
+
+// Re-export core installer
+export {
+  installFiles,
+  installFilesDryRun,
+  type InstallationOptions,
+  type InstallationResult,
+} from './installer.js';
