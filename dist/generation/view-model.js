@@ -135,4 +135,52 @@ export function toViewModel(ir) {
         },
     };
 }
+/**
+ * Enriches a ViewModel with LLM-generated content
+ *
+ * Creates a new EnrichedViewModel that combines the base ViewModel
+ * with domain-specific LLM-generated content.
+ *
+ * @param viewModel - Base ViewModel from toViewModel()
+ * @param llmContent - LLM-generated content from generateDomainContent()
+ * @returns EnrichedViewModel with both template and LLM content
+ *
+ * @example
+ * ```ts
+ * const baseViewModel = toViewModel(ir);
+ * const llmContent = await generateDomainContent(ir);
+ * const enriched = enrichViewModel(baseViewModel, llmContent);
+ * ```
+ */
+export function enrichViewModel(viewModel, llmContent) {
+    return {
+        ...viewModel,
+        llmContent: {
+            verificationCriteria: llmContent.verificationCriteria,
+            agentContent: llmContent.agentContent,
+            degradationContent: llmContent.degradationContent,
+        },
+    };
+}
+/**
+ * Creates an EnrichedViewModel directly from Domain Model IR and LLM content
+ *
+ * Convenience function that combines toViewModel() and enrichViewModel()
+ * into a single call.
+ *
+ * @param ir - Domain Model IR with extracted concepts
+ * @param llmContent - LLM-generated content from generateDomainContent()
+ * @returns EnrichedViewModel with both template and LLM content
+ *
+ * @example
+ * ```ts
+ * const ir = await loadDomainModel('my-domain');
+ * const llmContent = await generateDomainContent(ir);
+ * const enriched = toEnrichedViewModel(ir, llmContent);
+ * ```
+ */
+export function toEnrichedViewModel(ir, llmContent) {
+    const viewModel = toViewModel(ir);
+    return enrichViewModel(viewModel, llmContent);
+}
 //# sourceMappingURL=view-model.js.map

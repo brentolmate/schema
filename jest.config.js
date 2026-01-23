@@ -16,6 +16,12 @@ export default {
       'ts-jest',
       {
         useESM: true,
+        tsconfig: {
+          allowJs: true,
+          isolatedModules: true,
+          noUnusedLocals: false,
+          noUnusedParameters: false,
+        },
       },
     ],
   },

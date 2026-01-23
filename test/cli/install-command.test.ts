@@ -22,55 +22,41 @@ describe('install command', () => {
     return {
       meta: {
         domainName: domain,
-        version: '1.0.0',
-        createdAt: new Date().toISOString(),
-        interviewDuration: 0,
-        questionCount: 1,
-      },
-      domain: {
-        name: domain,
-        summary: 'Test domain for unit testing',
-        corePurpose: 'Testing purposes',
+        generatedAt: new Date(),
+        schemaVersion: '1.0.0',
       },
       concepts: {
         project: {
           name: 'Test Project',
-          type: 'atomic',
-          definition: 'A test project',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['project'],
+          description: 'A test project',
         },
         unit: {
           name: 'Test Unit',
-          type: 'atomic',
-          definition: 'A test unit',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['unit'],
+          description: 'A test unit',
         },
         phase: {
           name: 'Test Phase',
-          type: 'atomic',
-          definition: 'A test phase',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['phase'],
+          description: 'A test phase',
         },
         artifact: {
           name: 'Test Artifact',
-          type: 'atomic',
-          definition: 'A test artifact',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['artifact'],
+          description: 'A test artifact',
         },
         degradation: {
           name: 'Test Degradation',
-          type: 'atomic',
-          definition: 'A test degradation',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['degradation'],
+          description: 'A test degradation',
         },
         verification: {
           name: 'Test Verification',
-          type: 'atomic',
-          definition: 'A test verification',
-          relationships: { parent: null, children: [], peers: [] },
+          synonyms: ['verification'],
+          description: 'A test verification',
         },
       },
-      contradictions: [],
     };
   }
 
@@ -127,12 +113,6 @@ describe('install command', () => {
       // Create a dummy SKILL.md
       const skillContent = '---\nname: testSkill\n---\n# Test Skill';
       await fs.writeFile(path.join(generatedDir, 'SKILL.md'), skillContent);
-
-      const options: InstallCommandOptions = {
-        dryRun: true,
-        force: false,
-        useContent: false,
-      };
 
       // Note: This test assumes generation would happen but we're mocking
       // the actual install logic. In a full integration test, we'd need
@@ -245,7 +225,7 @@ describe('install command', () => {
             file: 'SKILL.md',
             pattern: 'empty-tools-array',
             description: 'Tools array is empty',
-            severity: 'critical',
+            severity: 'critical' as const,
             suggestion: 'Add tools',
           },
         ],
@@ -272,7 +252,7 @@ describe('install command', () => {
             file: 'SKILL.md',
             pattern: 'short-description',
             description: 'Description is too short',
-            severity: 'warning',
+            severity: 'warning' as const,
             suggestion: 'Expand description',
           },
         ],

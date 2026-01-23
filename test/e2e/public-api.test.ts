@@ -15,7 +15,6 @@ import {
   createTargetDirectory,
   verifyFileExists,
   readFileSafe,
-  createTestBackupManifest,
 } from './helpers.js';
 import { generateMethodology } from '../../src/generation/orchestrator.js';
 import { installFiles, installFilesDryRun } from '../../src/installation/installer.js';
@@ -45,7 +44,7 @@ describe('Public API E2E', () => {
       // Step 1: Create domain (interview result)
       const ir = await createTestDomain(ctx);
       expect(ir).toBeDefined();
-      expect(ir.domain.name).toBe(ctx.domain);
+      expect(ir.meta.domainName).toBe(ctx.domain);
 
       // Step 2: Generate methodology files
       const generationResult = await generateMethodology(ctx.domain, ctx.projectDir, {
@@ -63,7 +62,7 @@ describe('Public API E2E', () => {
 
       // Step 4: Validate with anti-pattern detection
       const allPatterns = detectAllAntiPatterns(generatedFiles);
-      const { critical, advisory } = groupWarningsBySeverity(allPatterns);
+      const { critical } = groupWarningsBySeverity(allPatterns);
 
       // Should have no critical patterns from clean generation
       expect(critical).toHaveLength(0);
@@ -294,7 +293,7 @@ describe('Public API E2E', () => {
 
       const generatedFiles = await convertToGeneratedFiles(ctx, relativePaths);
       const allPatterns = detectAllAntiPatterns(generatedFiles);
-      const { critical, advisory } = groupWarningsBySeverity(allPatterns);
+      const { critical } = groupWarningsBySeverity(allPatterns);
 
       // Should have no critical patterns
       expect(critical).toHaveLength(0);

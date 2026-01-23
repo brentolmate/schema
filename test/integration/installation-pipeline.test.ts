@@ -35,12 +35,12 @@ describe('Installation Pipeline Integration', () => {
     await fs.mkdir(path.join(targetDir, 'agents'), { recursive: true });
     await fs.mkdir(path.join(targetDir, 'hooks'), { recursive: true });
 
-    // Create mock files
+    // Create mock files with valid content that will pass validation
     mockFiles = [
       {
         relativePath: 'SKILL.md',
         content: `---
-name: "testSkill"
+name: "testskill"
 description: "A comprehensive test skill"
 tools:
   - Read
@@ -57,6 +57,7 @@ This is a test skill file.`,
         content: `---
 name: "agent1"
 description: "Agent for phase 1"
+model: "claude-3-5-sonnet-20241022"
 instructions: |
   Handle phase 1 operations
 tools:
@@ -71,9 +72,8 @@ tools:
         content: JSON.stringify({
           name: 'pre-commit',
           description: 'Pre-commit hook',
-          commands: ['npm run lint'],
-          hooks: {
-            'before:commit': {
+          events: {
+            'PreToolUse': {
               run: 'npm run lint',
             },
           },

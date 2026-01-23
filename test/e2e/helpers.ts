@@ -95,96 +95,52 @@ export async function cleanupTestEnvironment(ctx: TestContext): Promise<void> {
  * const ir = createTestDomainIR('my-domain');
  */
 export function createTestDomainIR(domain: string): DomainModelIR {
-  const now = new Date().toISOString();
+  const now = new Date();
 
   return {
     meta: {
       domainName: domain,
-      version: '1.0.0',
-      createdAt: now,
-      interviewDuration: 60,
-      questionCount: 5,
-    },
-    domain: {
-      name: domain,
-      summary: `A test domain for ${domain}`,
-      corePurpose: 'Testing the installation system end-to-end',
-      targetAudience: 'Developers and testers',
-      keyPrinciples: [
-        'Simplicity',
-        'Reliability',
-        'Testability',
-      ],
+      generatedAt: now,
+      schemaVersion: '1.0.0',
     },
     concepts: {
       project: {
         name: 'Test Project',
-        type: 'composite',
-        definition: 'A project in the test domain',
-        relationships: {
-          parent: null,
-          children: ['unit'],
-          peers: [],
-        },
+        synonyms: ['project'],
+        description: 'A project in the test domain',
         completionCriteria: ['All units completed', 'All tests passing'],
       },
       unit: {
         name: 'Test Unit',
-        type: 'atomic',
-        definition: 'A unit of work in the test domain',
-        relationships: {
-          parent: 'project',
-          children: [],
-          peers: [],
-        },
+        synonyms: ['unit', 'task'],
+        description: 'A unit of work in the test domain',
         completionCriteria: ['Task completed', 'Verified by peer'],
       },
       phase: {
         name: 'Test Phase',
-        type: 'atomic',
-        definition: 'A phase in the test domain workflow',
-        relationships: {
-          parent: null,
-          children: ['unit'],
-          peers: [],
-        },
-        completionCriteria: ['Phase complete'],
+        synonyms: ['phase', 'stage'],
+        description: 'A phase in the test domain workflow',
+        ordering: ['planning', 'execution', 'review'],
       },
       artifact: {
         name: 'Test Artifact',
-        type: 'atomic',
-        definition: 'A deliverable produced during testing',
-        relationships: {
-          parent: null,
-          children: [],
-          peers: [],
-        },
-        completionCriteria: ['Artifact reviewed'],
+        synonyms: ['artifact', 'deliverable'],
+        description: 'A deliverable produced during testing',
+        formats: ['markdown', 'pdf'],
       },
       degradation: {
         name: 'Test Degradation',
-        type: 'atomic',
-        definition: 'A sign of quality degradation in testing',
-        relationships: {
-          parent: null,
-          children: [],
-          peers: [],
-        },
-        completionCriteria: [],
+        synonyms: ['degradation', 'rot'],
+        description: 'A sign of quality degradation in testing',
+        sources: ['tech-debt', 'bugs'],
       },
       verification: {
         name: 'Test Verification',
-        type: 'atomic',
-        definition: 'A verification step in the test domain',
-        relationships: {
-          parent: null,
-          children: [],
-          peers: [],
-        },
-        completionCriteria: ['All checks passed'],
+        synonyms: ['verification', 'validation'],
+        description: 'A verification step in the test domain',
+        methods: ['testing', 'review'],
       },
     },
-    contradictions: [],
   };
 }
 

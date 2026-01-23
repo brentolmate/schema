@@ -6,7 +6,7 @@
  */
 import type { DomainModelIR } from '../../interview/types.js';
 import type { TemplateEngine } from '../engine.js';
-import type { GenerationResult } from '../types.js';
+import type { GenerationResult, EnrichedViewModel } from '../types.js';
 /**
  * Generates SUBAGENT.md files for each phase/agent
  *
@@ -36,4 +36,17 @@ import type { GenerationResult } from '../types.js';
  * }
  */
 export declare function generateAgentFiles(ir: DomainModelIR, engine: TemplateEngine, outputDir: string): Promise<GenerationResult>;
+/**
+ * Generates SUBAGENT.md files with LLM-generated content
+ *
+ * Similar to generateAgentFiles but uses EnrichedViewModel with domain-specific
+ * LLM-generated content for richer agent prompts.
+ *
+ * @param ir - Domain model intermediate representation
+ * @param engine - Template engine instance
+ * @param outputDir - Output directory path (agents will be in agents/ subdirectory)
+ * @param enrichedViewModel - Enriched view model with LLM content
+ * @returns GenerationResult with success status and all generated file paths
+ */
+export declare function generateAgentFilesWithContent(ir: DomainModelIR, engine: TemplateEngine, outputDir: string, enrichedViewModel: EnrichedViewModel): Promise<GenerationResult>;
 //# sourceMappingURL=agent.d.ts.map

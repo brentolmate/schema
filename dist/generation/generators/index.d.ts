@@ -13,6 +13,7 @@ export type { DomainModelIR } from '../../interview/types.js';
 import type { DomainModelIR } from '../../interview/types.js';
 import type { TemplateEngine } from '../engine.js';
 import type { GenerationResult } from '../types.js';
+import type { EnrichedViewModel } from '../types.js';
 /**
  * Generates all methodology files from domain model
  *
@@ -62,4 +63,17 @@ export declare function generateAllWithOptions(ir: DomainModelIR, engine: Templa
     hooksDir?: string;
     stateDir?: string;
 }): Promise<GenerationResult>;
+/**
+ * Generates all methodology files with LLM-generated content
+ *
+ * Similar to generateAll but uses EnrichedViewModel with domain-specific
+ * LLM-generated content for richer output.
+ *
+ * @param ir - Domain model intermediate representation
+ * @param engine - Template engine instance
+ * @param outputDir - Base output directory path
+ * @param enrichedViewModel - Enriched view model with LLM content
+ * @returns Aggregated GenerationResult with all files and errors
+ */
+export declare function generateAllWithContent(ir: DomainModelIR, engine: TemplateEngine, outputDir: string, enrichedViewModel: EnrichedViewModel): Promise<GenerationResult>;
 //# sourceMappingURL=index.d.ts.map

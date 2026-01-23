@@ -15,7 +15,6 @@ import {
   type InstallResult,
 } from '../../src/commands/install.js';
 import { saveDomainModel } from '../../src/utils/fs.js';
-import { generateMethodology } from '../../src/generation/orchestrator.js';
 import type { DomainModelIR } from '../../src/interview/types.js';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
@@ -30,63 +29,47 @@ describe('CLI Workflow Integration', () => {
     return {
       meta: {
         domainName: domain,
-        version: '1.0.0',
-        createdAt: new Date().toISOString(),
-        interviewDuration: 60,
-        questionCount: 5,
-      },
-      domain: {
-        name: domain,
-        summary: `A test domain for ${domain}`,
-        corePurpose: 'Testing the CLI workflow',
-        targetAudience: 'Developers',
-        keyPrinciples: ['Testability', 'Reliability'],
+        generatedAt: new Date(),
+        schemaVersion: '1.0.0',
       },
       concepts: {
         project: {
           name: 'Test Project',
-          type: 'composite',
-          definition: 'A test project',
-          relationships: { parent: null, children: ['unit'], peers: [] },
+          synonyms: ['project'],
+          description: 'A test project',
           completionCriteria: ['All tests pass'],
         },
         unit: {
           name: 'Test Unit',
-          type: 'atomic',
-          definition: 'A test unit of work',
-          relationships: { parent: 'project', children: [], peers: [] },
+          synonyms: ['unit', 'task'],
+          description: 'A test unit of work',
           completionCriteria: ['Unit complete'],
         },
         phase: {
           name: 'Test Phase',
-          type: 'atomic',
-          definition: 'A phase in testing',
-          relationships: { parent: null, children: [], peers: [] },
-          completionCriteria: ['Phase complete'],
+          synonyms: ['phase', 'stage'],
+          description: 'A phase in testing',
+          ordering: ['phase1', 'phase2'],
         },
         artifact: {
           name: 'Test Artifact',
-          type: 'atomic',
-          definition: 'A test deliverable',
-          relationships: { parent: null, children: [], peers: [] },
-          completionCriteria: ['Artifact delivered'],
+          synonyms: ['artifact', 'deliverable'],
+          description: 'A test deliverable',
+          formats: ['markdown'],
         },
         degradation: {
           name: 'Test Degradation',
-          type: 'atomic',
-          definition: 'A sign of degradation',
-          relationships: { parent: null, children: [], peers: [] },
-          completionCriteria: [],
+          synonyms: ['degradation'],
+          description: 'A sign of degradation',
+          sources: ['bugs'],
         },
         verification: {
           name: 'Test Verification',
-          type: 'atomic',
-          definition: 'A verification step',
-          relationships: { parent: null, children: [], peers: [] },
-          completionCriteria: ['Verified'],
+          synonyms: ['verification'],
+          description: 'A verification step',
+          methods: ['testing'],
         },
       },
-      contradictions: [],
     };
   }
 
@@ -364,65 +347,45 @@ tools:
 
     it('should handle generation errors gracefully', async () => {
       const domain = 'generation-error';
-      // Create invalid domain model (will cause generation issues)
+      // Create domain model with minimal data (may cause generation issues)
       const invalidModel: DomainModelIR = {
         meta: {
           domainName: domain,
-          version: '1.0.0',
-          createdAt: new Date().toISOString(),
-          interviewDuration: 0,
-          questionCount: 0,
-        },
-        domain: {
-          name: domain,
-          summary: '',
-          corePurpose: '',
+          generatedAt: new Date(),
+          schemaVersion: '1.0.0',
         },
         concepts: {
           project: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
           unit: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
           phase: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
           artifact: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
           degradation: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
           verification: {
             name: '',
-            type: 'atomic',
-            definition: '',
-            relationships: { parent: null, children: [], peers: [] },
-            completionCriteria: [],
+            synonyms: [],
+            description: '',
           },
         },
-        contradictions: [],
       };
 
       await saveDomainModel(invalidModel, projectDir, true);

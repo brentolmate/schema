@@ -4,17 +4,19 @@
  * Coordinates the end-to-end generation workflow:
  * 1. Loads Domain Model IR from .planning/domains/{domain}/model.md
  * 2. Transforms IR to ViewModel for template consumption
- * 3. Orchestrates batch generation via generators
- * 4. Writes generated files to .planning/generated/{domain}/
- * 5. Formats and returns results with error collection
+ * 3. Optionally generates LLM content for hybrid output
+ * 4. Orchestrates batch generation via generators
+ * 5. Writes generated files to .planning/generated/{domain}/
+ * 6. Formats and returns results with error collection
  */
-import type { GenerationResult, GenerationError } from './types.js';
+import type { GenerationResult, GenerationError, ExtendedOrchestratorOptions } from './types.js';
 /**
  * Generation orchestrator options
+ *
+ * Extended to support hybrid template + LLM content generation.
+ * Maintains backward compatibility with existing code.
  */
-export interface OrchestratorOptions {
-    templateDir?: string;
-    outputBaseDir?: string;
+export interface OrchestratorOptions extends ExtendedOrchestratorOptions {
 }
 /**
  * Generation Orchestrator class
@@ -26,11 +28,12 @@ export declare class GenerationOrchestrator {
     private projectDir;
     private outputBaseDir;
     private engine;
+    private options;
     /**
      * Creates a new GenerationOrchestrator
      *
      * @param projectDir - Root project directory path
-     * @param options - Optional configuration for template/output directories
+     * @param options - Optional configuration for template/output directories and content generation
      */
     constructor(projectDir: string, options?: OrchestratorOptions);
     /**
@@ -107,8 +110,25 @@ export declare class GenerationOrchestrator {
  *
  * @param domain - Domain name to generate
  * @param projectDir - Root project directory
- * @param dryRun - If true, validate without writing files
+ * @param dryRunOrOptions - If true, validate without writing files. Or provide options object.
  * @returns GenerationResult with generated files and any errors
+ *
+ * @example
+ * ```ts
+ * // Simple dry run
+ * await generateMethodology('my-domain', process.cwd(), true);
+ *
+ * // With LLM content generation
+ * await generateMethodology('my-domain', process.cwd(), {
+ *   dryRun: false,
+ *   useContent: true,
+ *   onContentProgress: (msg) => console.log(msg)
+ * });
+ * ```
  */
-export declare function generateMethodology(domain: string, projectDir: string, dryRun?: boolean): Promise<GenerationResult>;
+export declare function generateMethodology(domain: string, projectDir: string, dryRunOrOptions?: boolean | {
+    dryRun?: boolean;
+    useContent?: boolean;
+    onContentProgress?: (message: string) => void;
+}): Promise<GenerationResult>;
 //# sourceMappingURL=orchestrator.d.ts.map

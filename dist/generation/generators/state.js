@@ -108,4 +108,75 @@ export async function generateStateFiles(ir, engine, outputDir) {
         return { success: false, generated, errors };
     }
 }
+/**
+ * Generates state files with LLM-generated content
+ *
+ * Similar to generateStateFiles but uses EnrichedViewModel with domain-specific
+ * LLM-generated content for richer state documentation.
+ *
+ * @param ir - Domain model intermediate representation
+ * @param engine - Template engine instance
+ * @param outputDir - Output directory path
+ * @param enrichedViewModel - Enriched view model with LLM content
+ * @returns GenerationResult with success status and all generated file paths
+ */
+export async function generateStateFilesWithContent(_ir, engine, outputDir, enrichedViewModel) {
+    const generated = [];
+    const errors = [];
+    try {
+        // Prepare enriched view model for template use
+        const viewModel = enrichedViewModel;
+        // Ensure output directory exists
+        if (!existsSync(outputDir)) {
+            await mkdir(outputDir, { recursive: true });
+        }
+        // Generate each state file
+        for (const { template, output, validate } of STATE_TEMPLATES) {
+            try {
+                // Render template
+                const rendered = await engine.render(template, viewModel);
+                // Basic YAML validation if enabled (just check parseable)
+                if (validate) {
+                    try {
+                        parseYamlFrontmatter(rendered);
+                    }
+                    catch (yamlError) {
+                        errors.push({
+                            file: join(outputDir, output),
+                            type: 'validation',
+                            message: `YAML parsing failed for ${output}: ${yamlError instanceof Error ? yamlError.message : 'Unknown error'}`,
+                        });
+                        continue; // Skip writing this file but continue with others
+                    }
+                }
+                // Write to file
+                const outputPath = join(outputDir, output);
+                await writeFile(outputPath, rendered, 'utf-8');
+                generated.push(outputPath);
+            }
+            catch (error) {
+                const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+                errors.push({
+                    file: join(outputDir, output),
+                    type: 'render',
+                    message: `Failed to generate ${output}: ${errorMessage}`,
+                });
+            }
+        }
+        return {
+            success: errors.length === 0,
+            generated,
+            errors,
+        };
+    }
+    catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        errors.push({
+            file: outputDir,
+            type: 'render',
+            message: `Failed to generate state files: ${errorMessage}`,
+        });
+        return { success: false, generated, errors };
+    }
+}
 //# sourceMappingURL=state.js.map

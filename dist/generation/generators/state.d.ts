@@ -7,7 +7,7 @@
  */
 import type { DomainModelIR } from '../../interview/types.js';
 import type { TemplateEngine } from '../engine.js';
-import type { GenerationResult } from '../types.js';
+import type { GenerationResult, EnrichedViewModel } from '../types.js';
 /**
  * Generates all state documentation files from domain model
  *
@@ -37,4 +37,17 @@ import type { GenerationResult } from '../types.js';
  * }
  */
 export declare function generateStateFiles(ir: DomainModelIR, engine: TemplateEngine, outputDir: string): Promise<GenerationResult>;
+/**
+ * Generates state files with LLM-generated content
+ *
+ * Similar to generateStateFiles but uses EnrichedViewModel with domain-specific
+ * LLM-generated content for richer state documentation.
+ *
+ * @param ir - Domain model intermediate representation
+ * @param engine - Template engine instance
+ * @param outputDir - Output directory path
+ * @param enrichedViewModel - Enriched view model with LLM content
+ * @returns GenerationResult with success status and all generated file paths
+ */
+export declare function generateStateFilesWithContent(_ir: DomainModelIR, engine: TemplateEngine, outputDir: string, enrichedViewModel: EnrichedViewModel): Promise<GenerationResult>;
 //# sourceMappingURL=state.d.ts.map

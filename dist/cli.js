@@ -67,10 +67,14 @@ program
     .command('generate <domain>')
     .description('Generate methodology files from domain model')
     .option('-d, --dry-run', 'Validate without writing files', false)
+    .option('--use-content', 'Enable LLM-generated domain-specific content', false)
     .action(async (domain, options) => {
     try {
         const projectDir = process.cwd();
-        const orchestrator = new GenerationOrchestrator(projectDir);
+        const orchestrator = new GenerationOrchestrator(projectDir, {
+            useContent: options.useContent,
+            onContentProgress: (msg) => console.log(`  ${msg}`),
+        });
         const result = await orchestrator.generate(domain, options.dryRun);
         // Handle validation errors
         if (result.errors.length > 0) {
