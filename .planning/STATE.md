@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** The smallest system that can generate working methodology systems for multiple diverse domains
-**Current focus:** Phase 4 - Validation & Installation (ready to begin)
+**Current focus:** Phase 4 - Validation & Installation (in progress)
 
 ## Current Position
 
-Phase: 3 of 6 (LLM Content & Hybrid Pipeline) - **PHASE 3 COMPLETE ✓**
-Plan: 3 of 3 in current phase - **ALL PLANS COMPLETE**
-Status: Phase verified (5/5 must-haves)
-Last activity: 2026-01-22 — Phase 3 verification passed
+Phase: 4 of 6 (Validation & Installation) - **IN PROGRESS**
+Plan: 1 of ? in current phase - **Plan 04-01 COMPLETE**
+Status: Validation infrastructure complete
+Last activity: 2026-01-23 — Validation infrastructure implemented
 
-Progress: [████████████████░░] 50% (Phase 3 of 6 complete)
+Progress: [████████████████░░] 55% (Phase 3 of 6 complete, Phase 4 Plan 1 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 4.5 minutes
-- Total execution time: ~50 minutes
+- Total plans completed: 12
+- Average duration: 4.4 minutes
+- Total execution time: ~53 minutes
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: [████████████████░░] 50% (Phase 3 
 | 1 | 4 | 4 | 6.5 min |
 | 2 | 4 | 4 | 5 min |
 | 3 | 3 | 3 | 5 min |
+| 4 | 1 | 1 | 3 min |
 
 **Recent Trend:**
-- Last 3 plans: 03-01 (3 min), 03-02 (4 min), 03-03 (8 min)
+- Last 3 plans: 03-03 (8 min), 04-01 (3 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -114,6 +115,13 @@ Recent decisions affecting current work:
 - Agent template uses it.agent.displayName || it.agent.name for phase lookup
 - Orchestrator switches generation paths based on enrichedViewModel availability
 
+**Plan 04-01 Decisions (2026-01-23):**
+- SHA256 hash for content comparison (not mtime) for reliability
+- 10 anti-patterns with severity-based filtering (critical blocks, warning advisory)
+- Custom diff algorithm (no external 'diff' package) to minimize dependencies
+- Chalk-free ANSI colors for terminal output (no new dependencies)
+- GeneratedFileType enum for type-specific validation patterns
+
 ### Pending Todos
 
 None yet.
@@ -124,10 +132,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22
-Stopped at: Phase 3 verification passed (5/5 must-haves)
+Last session: 2026-01-23
+Stopped at: Completed Plan 04-01 - Validation Infrastructure
 Resume file: None
-Next: Begin Phase 4 - Validation & Installation
+Next: Continue Phase 4 - Installation command implementation
 
 ## Phase 1 Plans Created
 
@@ -160,3 +168,11 @@ Next: Begin Phase 4 - Validation & Installation
 | 03-03 | 3 | yes | CLI flag + template conditional rendering | Complete |
 
 **Phase 3 Complete ✓:** Hybrid generation pipeline produces domain-specific methodology files. Prompt templates inject vocabulary, LLM generators run in parallel with fallbacks, templates conditionally render LLM content, CLI exposes --use-content flag.
+
+## Phase 4 Plans Created
+
+| Plan | Wave | Autonomous | Focus | Status |
+|------|------|------------|-------|--------|
+| 04-01 | 1 | yes | Validation infrastructure (anti-patterns, collision, diff) | Complete |
+
+**Phase 4 In Progress:** Validation infrastructure detects anti-patterns (10 patterns), file collisions (SHA256 hash), and generates diffs for CLI preview.
