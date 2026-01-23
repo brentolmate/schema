@@ -19,7 +19,6 @@ import {
 } from '../installation/index.js';
 import {
   installFiles,
-  installFilesDryRun,
   type InstallationResult,
 } from '../installation/installer.js';
 import { resolveInstallPath } from '../installation/paths.js';
@@ -380,7 +379,7 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
       }
 
       lines.push('  Dry-run complete. No files written.');
-      lines.push(''.repeat(60) + '\n');
+      lines.push('='.repeat(60) + '\n');
     } else if (result.installed.length > 0) {
       // Success output
       lines.push(`\n${'='.repeat(60)}`);
@@ -401,7 +400,7 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
         lines.push(`  Skipped ${result.skipped.length} unchanged file(s).`);
       }
 
-      lines.push(''.repeat(60) + '\n');
+      lines.push('='.repeat(60) + '\n');
     } else {
       lines.push('\nNo files needed to be installed.\n');
     }
