@@ -4,6 +4,7 @@ import { program } from 'commander';
 import { runInterview } from './interview/index.js';
 import { saveDomainModel, domainModelExists } from './utils/fs.js';
 import { GenerationOrchestrator } from './generation/orchestrator.js';
+import { install, formatInstallResult, type InstallCommandOptions } from './commands/install.js';
 
 const PACKAGE_VERSION = '0.1.0';
 
@@ -119,6 +120,59 @@ program
         }
       } else {
         console.error('\n❌ An unknown error occurred during generation.');
+      }
+      process.exit(1);
+    }
+  });
+
+program
+  .command('install <domain>')
+  .description('Install generated methodology to Claude Code skills directory')
+  .option('-d, --dry-run', 'Preview changes without writing files', false)
+  .option('-f, --force', 'Overwrite existing files without prompting', false)
+  .option('-t, --target <path>', 'Custom target directory for installation')
+  .option('--use-content', 'Enable LLM-generated domain-specific content', false)
+  .action(async (domain: string, options: InstallCommandOptions) => {
+    try {
+      const projectDir = process.cwd();
+
+      // Map CLI options to command options
+      const commandOptions: InstallCommandOptions = {
+        dryRun: options.dryRun,
+        force: options.force,
+        target: options.target,
+        useContent: options.useContent,
+      };
+
+      const result = await install(domain, commandOptions, projectDir);
+
+      // Display the result
+      console.log(formatInstallResult(result, domain));
+
+      // Exit with appropriate code
+      if (!result.success) {
+        process.exit(1);
+      }
+
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error('\n❌ Error: ' + error.message);
+
+        // Provide helpful suggestions for common errors
+        if (error.message.includes('Domain model not found')) {
+          console.error('\n💡 Suggestion: Run "schema interview ' + domain + '" to create a domain model first.');
+        } else if (error.message.includes('ANTHROPIC_API_KEY')) {
+          console.error('\n💡 Suggestion: Set the ANTHROPIC_API_KEY environment variable:');
+          console.error('   export ANTHROPIC_API_KEY=your_key_here');
+        } else if (error.message.includes('EACCES') || error.message.includes('permission')) {
+          console.error('\n💡 Suggestion: Check file permissions for the Claude Code skills directory.');
+          console.error('   Try running with sudo or install to a local directory with --target.');
+        } else if (error.message.includes('collision')) {
+          console.error('\n💡 Suggestion: Run "schema install ' + domain + ' --dry-run" to see what would change.');
+          console.error('   Use --force to overwrite existing files.');
+        }
+      } else {
+        console.error('\n❌ An unknown error occurred during installation.');
       }
       process.exit(1);
     }
