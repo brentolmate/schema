@@ -1,0 +1,50 @@
+/**
+ * Installation System Index
+ *
+ * Aggregates all validation, collision detection, and diff viewing modules.
+ * Single entry point for installation safety operations.
+ */
+
+// Re-export all types
+export type {
+  GeneratedFile,
+  GeneratedFileType,
+  AntiPatternWarning,
+  SeverityLevel,
+  HashResult,
+  CollisionInfo,
+  CollisionGroups,
+  DiffLine,
+  DiffLineType,
+  DiffResult,
+  ValidationResult,
+  ValidationError,
+} from './types.js';
+
+export { TYPE_VALIDATION_ERROR } from './types.js';
+
+// Re-export anti-pattern detector
+export {
+  detectAntiPatterns,
+  detectAllAntiPatterns,
+  groupWarningsBySeverity,
+} from './anti-patterns.js';
+
+// Re-export collision detector
+export {
+  computeHash,
+  detectCollisions,
+  groupCollisions,
+  detectAndGroupCollisions,
+  summarizeCollisions,
+} from './collision-detector.js';
+
+// Re-export diff viewer
+export {
+  generateDiff,
+  formatDiff,
+  formatFileDiff,
+  generateAndFormatDiff,
+  summarizeDiff,
+  type DiffOptions,
+} from './diff-viewer.js';
