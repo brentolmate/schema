@@ -33,24 +33,24 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **GEN-06**: System extracts and uses domain-specific vocabulary
 - [x] **GEN-07**: System generates domain-specific verification criteria
 - [x] **GEN-08**: System models degradation (how methodology breaks down over time)
-- [ ] **GEN-09**: Generated systems install to `~/.claude/skills/schema/{domain}/`
+- [x] **GEN-09**: Generated systems install to `~/.claude/skills/schema/{domain}/`
 
 ### Validation
 
-- [ ] **VALD-01**: System validates YAML frontmatter syntax
-- [ ] **VALD-02**: System validates JSON hook structure
-- [ ] **VALD-03**: System detects file collisions before installation
-- [ ] **VALD-04**: System provides static validation before installation
-- [ ] **VALD-05**: System provides dynamic validation (dry-run mode)
-- [ ] **VALD-06**: System warns about anti-patterns in generated configuration
+- [x] **VALD-01**: System validates YAML frontmatter syntax
+- [x] **VALD-02**: System validates JSON hook structure
+- [x] **VALD-03**: System detects file collisions before installation
+- [x] **VALD-04**: System provides static validation before installation
+- [x] **VALD-05**: System provides dynamic validation (dry-run mode)
+- [x] **VALD-06**: System warns about anti-patterns in generated configuration
 
 ### Installation
 
-- [ ] **INST-01**: Installation is idempotent (running twice doesn't break things)
+- [x] **INST-01**: Installation is idempotent (running twice doesn't break things)
 - [ ] **INST-02**: System provides helpful error messages (not technical failures)
-- [ ] **INST-03**: System supports dry-run mode (validate without touching filesystem)
-- [ ] **INST-04**: System shows preview/diff before writing files
-- [ ] **INST-05**: System supports rollback capability (undo failed generation)
+- [x] **INST-03**: System supports dry-run mode (validate without touching filesystem)
+- [x] **INST-04**: System shows preview/diff before writing files
+- [x] **INST-05**: System supports rollback capability (undo failed generation)
 
 ### CLI
 
