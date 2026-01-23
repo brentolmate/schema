@@ -5,7 +5,24 @@
  * Supports dry-run mode for previewing changes before writing.
  */
 
-import type { GeneratedFile, GeneratedFileType } from '../installation/types.js';
+import type {
+  GeneratedFile,
+  GeneratedFileType,
+  AntiPatternWarning,
+  CollisionGroups,
+} from '../installation/types.js';
+import {
+  detectAllAntiPatterns,
+  groupWarningsBySeverity,
+  detectAndGroupCollisions,
+  generateAndFormatDiff,
+} from '../installation/index.js';
+import {
+  installFiles,
+  installFilesDryRun,
+  type InstallationResult,
+} from '../installation/installer.js';
+import { resolveInstallPath } from '../installation/paths.js';
 import { domainModelExists, loadDomainModel } from '../utils/fs.js';
 import { generateMethodology } from '../generation/orchestrator.js';
 import * as fs from 'node:fs/promises';
@@ -51,6 +68,14 @@ export interface InstallResult {
   error?: string;
   /** Validation warnings */
   warnings: string[];
+  /** Critical anti-patterns detected */
+  criticalPatterns: AntiPatternWarning[];
+  /** Advisory anti-patterns detected */
+  advisoryPatterns: AntiPatternWarning[];
+  /** Collision information */
+  collisions?: CollisionGroups;
+  /** Target installation path */
+  targetPath?: string;
 }
 
 /**
@@ -170,6 +195,8 @@ export async function install(
     wouldCreate: [],
     wouldOverwrite: [],
     warnings: [],
+    criticalPatterns: [],
+    advisoryPatterns: [],
   };
 
   // Progress tracking
@@ -191,7 +218,7 @@ export async function install(
 
     // Step 2: Load domain model
     reportProgress('load', 'Loading domain model...');
-    const model = await loadAndValidateModel(domain, projectDir);
+    await loadAndValidateModel(domain, projectDir);
 
     // Step 3: Generate methodology files
     reportProgress('generate', 'Generating methodology files...');
@@ -216,11 +243,15 @@ export async function install(
 
     // Step 4: Read generated files
     reportProgress('read', 'Reading generated files...');
+    const sanitizedDomain = domain
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
     const generatedDir = path.join(
       projectDir,
       '.planning',
       'generated',
-      domain.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+      sanitizedDomain
     );
 
     const generatedFiles = await convertToGeneratedFiles(
@@ -233,20 +264,67 @@ export async function install(
       return result;
     }
 
-    // Step 5: Preview what would happen
-    reportProgress('preview', 'Analyzing installation plan...');
+    // Step 5: Run anti-pattern validation
+    reportProgress('validate', 'Running anti-pattern detection...');
+    const allPatterns = detectAllAntiPatterns(generatedFiles);
+    const { critical, advisory } = groupWarningsBySeverity(allPatterns);
+    result.criticalPatterns = critical;
+    result.advisoryPatterns = advisory;
 
-    // For now, complete basic flow
-    result.success = true;
-
-    // Dry-run mode - return preview
-    if (options.dryRun) {
-      result.wouldCreate = generatedFiles.map(f => f.relativePath);
+    if (critical.length > 0 && !options.force) {
+      result.error = `Validation found ${critical.length} critical error(s). Fix before installing or use --force to continue.`;
       return result;
     }
 
-    // Full installation - would be completed in next tasks
-    result.installed = generatedFiles.map(f => f.relativePath);
+    // Step 6: Check collisions
+    reportProgress('collision', 'Checking file collisions...');
+    const targetPath = options.target ?? resolveInstallPath(domain, {
+      global: true,
+    });
+    result.targetPath = targetPath;
+
+    const collisions = await detectAndGroupCollisions(generatedFiles, targetPath);
+    result.collisions = collisions;
+
+    // Step 7: Execute installation or preview
+    if (options.dryRun) {
+      reportProgress('preview', 'Generating preview...');
+
+      result.wouldCreate = collisions.safe.map(f => path.join(targetPath, f.relativePath));
+      result.wouldOverwrite = collisions.differs.map(c => c.targetPath);
+      result.skipped = collisions.identical.map(c => c.targetPath);
+      result.success = true;
+
+      return result;
+    }
+
+    // Check for collisions that require confirmation
+    if (collisions.differs.length > 0 && !options.force) {
+      result.error = `${collisions.differs.length} file(s) would be overwritten. Use --force to continue or --dry-run to preview.`;
+      result.wouldOverwrite = collisions.differs.map(c => c.targetPath);
+      return result;
+    }
+
+    // Step 8: Perform installation
+    reportProgress('install', 'Installing files...');
+
+    const installResult: InstallationResult = await installFiles({
+      domain,
+      files: generatedFiles,
+      overwrite: options.force,
+      global: !options.target,
+      targetDir: options.target,
+      onProgress: (msg) => reportProgress('install', msg),
+    });
+
+    if (!installResult.success) {
+      result.error = `Installation failed: ${installResult.errors.join('; ')}`;
+      return result;
+    }
+
+    result.success = true;
+    result.installed = installResult.installed;
+    result.skipped = installResult.skipped;
 
     return result;
 
@@ -267,18 +345,20 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
   const lines: string[] = [];
 
   if (result.success) {
-    if (result.error) {
-      // Should not happen, but handle it
-      lines.push('\n❌ Installation failed\n');
-      lines.push(`  ${result.error}\n`);
-    } else if (result.wouldCreate.length > 0 || result.wouldOverwrite.length > 0) {
+    if (result.wouldCreate.length > 0 || result.wouldOverwrite.length > 0) {
       // Dry-run output
-      lines.push(`\n✓ Installation preview for '${domain}'\n`);
+      lines.push(`\n${'='.repeat(60)}`);
+      lines.push(`Installation preview for '${domain}'`);
+      lines.push('='.repeat(60));
+
+      if (result.targetPath) {
+        lines.push(`\n  Target: ${result.targetPath}\n`);
+      }
 
       if (result.wouldCreate.length > 0) {
         lines.push(`  Files to create (${result.wouldCreate.length}):`);
         for (const file of result.wouldCreate) {
-          lines.push(`    + ${file}`);
+          lines.push(`    + ${path.basename(file)}`);
         }
         lines.push('');
       }
@@ -286,38 +366,83 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
       if (result.wouldOverwrite.length > 0) {
         lines.push(`  Files to overwrite (${result.wouldOverwrite.length}):`);
         for (const file of result.wouldOverwrite) {
-          lines.push(`    ~ ${file}`);
+          lines.push(`    ~ ${path.basename(file)}`);
         }
         lines.push('');
       }
 
-      lines.push('  Dry-run complete. No files written.\n');
+      if (result.skipped.length > 0) {
+        lines.push(`  Unchanged files (${result.skipped.length}):`);
+        for (const file of result.skipped) {
+          lines.push(`    = ${path.basename(file)}`);
+        }
+        lines.push('');
+      }
+
+      lines.push('  Dry-run complete. No files written.');
+      lines.push(''.repeat(60) + '\n');
     } else if (result.installed.length > 0) {
       // Success output
-      lines.push(`\n✓ Installed ${result.installed.length} file(s) for '${domain}'\n`);
+      lines.push(`\n${'='.repeat(60)}`);
+      lines.push(`Installation complete for '${domain}'`);
+      lines.push('='.repeat(60));
 
-      lines.push('  Installed files:');
+      if (result.targetPath) {
+        lines.push(`\n  Target: ${result.targetPath}\n`);
+      }
+
+      lines.push(`  Installed ${result.installed.length} file(s):`);
       for (const file of result.installed) {
-        lines.push(`    ✓ ${file}`);
+        lines.push(`    ✓ ${path.basename(file)}`);
       }
       lines.push('');
 
       if (result.skipped.length > 0) {
         lines.push(`  Skipped ${result.skipped.length} unchanged file(s).`);
       }
+
+      lines.push(''.repeat(60) + '\n');
     } else {
-      lines.push('\n✓ Installation complete\n');
-      lines.push('  No files needed to be installed.\n');
+      lines.push('\nNo files needed to be installed.\n');
     }
   } else {
-    lines.push('\n❌ Installation failed\n');
+    lines.push(`\n${'='.repeat(60)}`);
+    lines.push('Installation failed');
+    lines.push('='.repeat(60) + '\n');
+
     if (result.error) {
       lines.push(`  ${result.error}\n`);
     }
   }
 
+  // Show critical anti-patterns
+  if (result.criticalPatterns.length > 0) {
+    lines.push('  Critical errors:');
+    for (const pattern of result.criticalPatterns) {
+      lines.push(`    ❌ ${pattern.pattern}: ${pattern.description}`);
+      lines.push(`       File: ${pattern.file}`);
+      if (pattern.suggestion) {
+        lines.push(`       Fix: ${pattern.suggestion}`);
+      }
+    }
+    lines.push('');
+  }
+
+  // Show advisory warnings
+  if (result.advisoryPatterns.length > 0) {
+    lines.push(`  Warnings (${result.advisoryPatterns.length}):`);
+    for (const pattern of result.advisoryPatterns) {
+      lines.push(`    ⚠️  ${pattern.pattern}: ${pattern.description}`);
+      lines.push(`       File: ${pattern.file}`);
+      if (pattern.suggestion) {
+        lines.push(`       Suggestion: ${pattern.suggestion}`);
+      }
+    }
+    lines.push('');
+  }
+
   if (result.warnings.length > 0) {
-    lines.push('  Warnings:');
+    lines.push('  Additional warnings:');
     for (const warning of result.warnings) {
       lines.push(`    ⚠️  ${warning}`);
     }
@@ -325,4 +450,70 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
   }
 
   return lines.join('\n');
+}
+
+/**
+ * Generate preview with diffs for files that would be changed
+ *
+ * @param result - Install result with collisions
+ * @param generatedFiles - Generated file contents
+ * @returns Formatted preview with diffs
+ */
+export async function formatPreviewWithDiffs(
+  result: InstallResult,
+  generatedFiles: GeneratedFile[]
+): Promise<string> {
+  const lines: string[] = [];
+
+  if (!result.collisions) {
+    return formatInstallResult(result, '');
+  }
+
+  const { differs } = result.collisions;
+
+  if (differs.length === 0) {
+    return formatInstallResult(result, '');
+  }
+
+  lines.push('\n  File changes:\n');
+
+  for (const collision of differs) {
+    const file = generatedFiles.find(
+      f => collision.targetPath.endsWith(f.relativePath)
+    );
+
+    if (file && collision.existingContent) {
+      const diff = generateAndFormatDiff(
+        file.relativePath,
+        collision.existingContent,
+        file.content,
+        { contextLines: 2, useColors: true }
+      );
+
+      lines.push(diff);
+      lines.push('');
+    }
+  }
+
+  return lines.join('\n');
+}
+
+/**
+ * Get helpful error message for common installation errors
+ *
+ * @param errorCode - Error type identifier
+ * @param context - Additional context (e.g., domain name)
+ * @returns Helpful error message with suggestions
+ */
+export function getHelpfulErrorMessage(errorCode: string, context?: string): string {
+  const messages: Record<string, string> = {
+    'DOMAIN_NOT_FOUND': `No interview found for '${context}'. Run 'schema interview ${context}' first.`,
+    'GENERATION_FAILED': `Generation failed. Check your IR file for errors.`,
+    'VALIDATION_FAILED': `Validation found errors. Fix before installing.`,
+    'COLLISION_DETECTED': `File collision detected. Use --force to continue or --dry-run to preview.`,
+    'INSTALLATION_FAILED': `Installation failed. Backup restored.`,
+    'CRITICAL_PATTERNS': `Critical anti-patterns detected. Fix or use --force to continue.`,
+  };
+
+  return messages[errorCode] || 'An unknown error occurred.';
 }
