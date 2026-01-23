@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 4 of 6 (Validation & Installation) - **IN PROGRESS**
-Plan: 1 of ? in current phase - **Plan 04-01 COMPLETE**
-Status: Validation infrastructure complete
-Last activity: 2026-01-23 — Validation infrastructure implemented
+Plan: 2 of ? in current phase - **Plan 04-02 COMPLETE**
+Status: Installation system with backup/rollback complete
+Last activity: 2026-01-23 — Installation system implemented
 
-Progress: [████████████████░░] 55% (Phase 3 of 6 complete, Phase 4 Plan 1 complete)
+Progress: [█████████████████░░] 58% (Phase 3 of 6 complete, Phase 4 Plans 1-2 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 4.4 minutes
-- Total execution time: ~53 minutes
+- Total plans completed: 13
+- Average duration: 4.2 minutes
+- Total execution time: ~55 minutes
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [████████████████░░] 55% (Phase 3 
 | 1 | 4 | 4 | 6.5 min |
 | 2 | 4 | 4 | 5 min |
 | 3 | 3 | 3 | 5 min |
-| 4 | 1 | 1 | 3 min |
+| 4 | 2 | 2 | 2.5 min |
 
 **Recent Trend:**
-- Last 3 plans: 03-03 (8 min), 04-01 (3 min)
+- Last 3 plans: 03-03 (8 min), 04-01 (3 min), 04-02 (2 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -122,6 +122,14 @@ Recent decisions affecting current work:
 - Chalk-free ANSI colors for terminal output (no new dependencies)
 - GeneratedFileType enum for type-specific validation patterns
 
+**Plan 04-02 Decisions (2026-01-23):**
+- Timestamp-based backup directories allow multiple backup versions for the same domain
+- Backup manifest tracks whether files existed before (created=true) or are new (created=false)
+- LIFO restoration order ensures dependencies are correctly restored during rollback
+- Path security check (isPathSafe) prevents traversal attacks via .. in paths
+- Idempotent installation skips files with identical SHA256 hash
+- Validate-first pattern: all files validated before any filesystem writes occur
+
 ### Pending Todos
 
 None yet.
@@ -133,9 +141,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-23
-Stopped at: Completed Plan 04-01 - Validation Infrastructure
+Stopped at: Completed Plan 04-02 - Installation System
 Resume file: None
-Next: Continue Phase 4 - Installation command implementation
+Next: Continue Phase 4 - CLI integration or installation orchestration
 
 ## Phase 1 Plans Created
 
@@ -174,5 +182,6 @@ Next: Continue Phase 4 - Installation command implementation
 | Plan | Wave | Autonomous | Focus | Status |
 |------|------|------------|-------|--------|
 | 04-01 | 1 | yes | Validation infrastructure (anti-patterns, collision, diff) | Complete |
+| 04-02 | 2 | yes | Installation system (paths, backup, installer) | Complete |
 
-**Phase 4 In Progress:** Validation infrastructure detects anti-patterns (10 patterns), file collisions (SHA256 hash), and generates diffs for CLI preview.
+**Phase 4 In Progress:** Validation infrastructure detects anti-patterns (10 patterns), file collisions (SHA256 hash), and generates diffs. Installation system provides path resolution, backup/rollback, and idempotent atomic writes.
