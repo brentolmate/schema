@@ -203,8 +203,8 @@ export async function mockGeneratedFiles(
   // Create SKILL.md
   const skillPath = path.join(ctx.generatedDir, 'SKILL.md');
   let skillContent = `---
-name: "${includeAntiPatterns ? 'BadSkill' : 'testSkill'}"
-description: "${includeAntiPatterns ? 'x' : 'A test skill for end-to-end testing'}"
+name: "${includeAntiPatterns ? 'BadSkill' : 'testskill'}"
+description: "${includeAntiPatterns ? 'x' : 'A test skill for end-to-end testing of the installation system'}"
 tools:
   - Read
   - Write
@@ -224,7 +224,7 @@ A test skill for validating the installation system.
     const agentPath = path.join(ctx.generatedDir, 'agents', `phase${i + 1}.md`);
     const agentContent = `---
 name: "${includeAntiPatterns ? `Agent${i}` : `agent${i + 1}`}"
-description: "${includeAntiPatterns ? 'Short' : 'Agent for phase ' + (i + 1) + ' of the test domain'}"
+description: "${includeAntiPatterns ? 'x' : 'Agent for phase ' + (i + 1) + ' of the test domain workflow'}"
 instructions: |
   This is a test agent for phase ${i + 1}.
   It validates the installation workflow.
@@ -246,13 +246,15 @@ Test agent for phase ${i + 1}.
     const hookPath = path.join(ctx.generatedDir, 'hooks', `hook${i}.json`);
     const hookContent = JSON.stringify(
       {
-        name: `hook${i}`,
-        description: `Test hook ${i}`,
-        commands: includeAntiPatterns ? [] : [`echo "Hook ${i} executed"`],
+        description: `Test hook ${i} for validation testing of the installation system`,
         hooks: {
-          'before:install': {
-            run: `echo "Before install hook ${i}"`,
-          },
+          'PreToolUse': includeAntiPatterns ? [] : [{
+            matcher: '*',
+            hooks: [{
+              type: 'command',
+              command: `echo "Hook ${i} executed"`,
+            }],
+          }],
         },
       },
       null,
@@ -288,7 +290,7 @@ The initial state for testing the installation system.
  * objects suitable for the installation system.
  *
  * @param ctx - Test context
- * @param relativePaths - Array of relative paths to generated files
+ * @param paths - Array of paths (relative or absolute) to generated files
  * @returns Array of GeneratedFile objects
  *
  * @example
@@ -297,12 +299,24 @@ The initial state for testing the installation system.
  */
 export async function convertToGeneratedFiles(
   ctx: TestContext,
-  relativePaths: string[]
+  paths: string[]
 ): Promise<GeneratedFile[]> {
   const files: GeneratedFile[] = [];
 
-  for (const relativePath of relativePaths) {
-    const fullPath = path.join(ctx.generatedDir, relativePath);
+  for (const inputPath of paths) {
+    // Handle both absolute paths (from generation) and relative paths (from mock)
+    let fullPath: string;
+    let relativePath: string;
+
+    if (path.isAbsolute(inputPath)) {
+      fullPath = inputPath;
+      // Compute relative path from generated directory
+      relativePath = path.relative(ctx.generatedDir, fullPath).replace(/\\/g, '/');
+    } else {
+      relativePath = inputPath;
+      fullPath = path.join(ctx.generatedDir, inputPath);
+    }
+
     const content = await fs.readFile(fullPath, 'utf-8');
 
     let type: GeneratedFile['type'] = 'other';

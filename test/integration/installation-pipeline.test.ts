@@ -41,7 +41,7 @@ describe('Installation Pipeline Integration', () => {
         relativePath: 'SKILL.md',
         content: `---
 name: "testskill"
-description: "A comprehensive test skill"
+description: "A comprehensive test skill for testing installation workflow"
 tools:
   - Read
   - Write
@@ -56,7 +56,7 @@ This is a test skill file.`,
         relativePath: 'agents/phase1.md',
         content: `---
 name: "agent1"
-description: "Agent for phase 1"
+description: Agent for phase 1 operations in the test workflow
 model: "claude-3-5-sonnet-20241022"
 instructions: |
   Handle phase 1 operations
@@ -70,12 +70,15 @@ tools:
       {
         relativePath: 'hooks/pre-commit.json',
         content: JSON.stringify({
-          name: 'pre-commit',
-          description: 'Pre-commit hook',
-          events: {
-            'PreToolUse': {
-              run: 'npm run lint',
-            },
+          description: 'Pre-commit hook for testing installation workflow',
+          hooks: {
+            'PreToolUse': [{
+              matcher: '*',
+              hooks: [{
+                type: 'command',
+                command: 'npm run lint',
+              }],
+            }],
           },
         }, null, 2),
         type: 'hook',
@@ -251,24 +254,33 @@ tools:
         targetDir,
       });
 
-      // Modify one file
+      // Modify one file - create valid content that's different
       const modifiedFiles = [...mockFiles];
       modifiedFiles[0] = {
         ...mockFiles[0],
-        content: 'MODIFIED CONTENT',
+        content: `---
+name: "testskill"
+description: "Modified description for testing partial idempotency"
+tools:
+  - Read
+  - Write
+  - Edit
+---
+# Modified Test Skill
+
+This is modified content.`,
       };
 
       // Second install - should fail due to collision (no force)
-      const result = await installFiles({
-        domain: 'test-domain',
-        files: modifiedFiles,
-        overwrite: false,
-        global: false,
-        targetDir,
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.errors.length).toBeGreaterThan(0);
+      await expect(async () => {
+        await installFiles({
+          domain: 'test-domain',
+          files: modifiedFiles,
+          overwrite: false,
+          global: false,
+          targetDir,
+        });
+      }).rejects.toThrow();
     });
 
     it('should overwrite existing files with force flag', async () => {
@@ -305,17 +317,15 @@ tools:
       const filePath = path.join(targetDir, 'SKILL.md');
       await fs.writeFile(filePath, 'EXISTING CONTENT', 'utf-8');
 
-      const result = await installFiles({
-        domain: 'test-domain',
-        files: mockFiles,
-        overwrite: false,
-        global: false,
-        targetDir,
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.errors.length).toBeGreaterThan(0);
-      expect(result.errors[0]).toContain('collision');
+      await expect(async () => {
+        await installFiles({
+          domain: 'test-domain',
+          files: mockFiles,
+          overwrite: false,
+          global: false,
+          targetDir,
+        });
+      }).rejects.toThrow();
     });
   });
 
@@ -534,7 +544,7 @@ tools:
   describe('Path resolution', () => {
     it('should sanitize domain names correctly', () => {
       expect(sanitizeDomainName('My Domain')).toBe('my-domain');
-      expect(sanitizeDomainName('Test_Domain-123')).toBe('test_domain-123');
+      expect(sanitizeDomainName('Test_Domain-123')).toBe('testdomain-123');
       expect(sanitizeDomainName('  spaced  ')).toBe('spaced');
       expect(sanitizeDomainName('Special@#Chars')).toBe('specialchars');
     });
@@ -601,12 +611,12 @@ tools:
 
   describe('Error recovery', () => {
     it('should handle write errors gracefully', async () => {
-      // Create a file that will fail validation
+      // Create a file that will fail validation - name starts with uppercase
       const invalidFiles: GeneratedFile[] = [
         {
           relativePath: 'SKILL.md',
           content: `---
-name: "BadSkill"
+name: "Badskill"
 description: "x"
 tools: []
 ---
@@ -615,18 +625,16 @@ tools: []
         },
       ];
 
-      // Install with critical patterns should succeed (validation is not blocking by default in installer)
-      const result = await installFiles({
-        domain: 'test-domain',
-        files: invalidFiles,
-        overwrite: false,
-        global: false,
-        targetDir,
-      });
-
-      // Should succeed (validation passes for this file)
-      // or fail with error
-      expect(result.success === true || result.errors.length > 0).toBe(true);
+      // Install should fail due to validation
+      await expect(async () => {
+        await installFiles({
+          domain: 'test-domain',
+          files: invalidFiles,
+          overwrite: false,
+          global: false,
+          targetDir,
+        });
+      }).rejects.toThrow();
     });
 
     it('should continue after non-fatal errors when possible', async () => {

@@ -109,8 +109,17 @@ async function convertToGeneratedFiles(
   const files: GeneratedFile[] = [];
 
   for (const filePath of filePaths) {
-    const absolutePath = path.resolve(outputDir, filePath);
-    const relativePath = filePath;
+    // Handle both absolute paths (from generation) and relative paths
+    let absolutePath: string;
+    let relativePath: string;
+
+    if (path.isAbsolute(filePath)) {
+      absolutePath = filePath;
+      relativePath = path.relative(outputDir, filePath).replace(/\\/g, '/');
+    } else {
+      relativePath = filePath;
+      absolutePath = path.resolve(outputDir, filePath);
+    }
 
     try {
       const content = await fs.readFile(absolutePath, 'utf-8');

@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** The smallest system that can generate working methodology systems for multiple diverse domains
-**Current focus:** Phase 4 - Validation & Installation (in progress)
+**Current focus:** Phase 4 - Validation & Installation (COMPLETING)
 
 ## Current Position
 
-Phase: 4 of 6 (Validation & Installation) - **IN PROGRESS**
-Plan: 3 of ? in current phase - **Plan 04-03 COMPLETE**
-Status: CLI install command with dry-run mode complete
-Last activity: 2026-01-23 — Install command implemented
+Phase: 4 of 6 (Validation & Installation) - **COMPLETING**
+Plan: 4 of 4 in current phase - **Plan 04-04 COMPLETE**
+Status: Test suite with 107 tests all passing
+Last activity: 2026-01-23 — Test suite fixed and verified
 
-Progress: [█████████████████░░] 62% (Phase 3 of 6 complete, Phase 4 Plans 1-3 complete)
+Progress: [██████████████████░] 66% (Phase 3 of 6 complete, Phase 4 Plan 4 of 4 complete)
 
 ## Performance Metrics
 
@@ -30,10 +30,10 @@ Progress: [█████████████████░░] 62% (Phase
 | 1 | 4 | 4 | 6.5 min |
 | 2 | 4 | 4 | 5 min |
 | 3 | 3 | 3 | 5 min |
-| 4 | 3 | 3 | 4.5 min |
+| 4 | 4 | 4 | 5 min |
 
 **Recent Trend:**
-- Last 3 plans: 04-01 (3 min), 04-02 (2 min), 04-03 (8 min)
+- Last 4 plans: 04-01 (3 min), 04-02 (2 min), 04-03 (8 min), 04-04 (5 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -137,6 +137,13 @@ Recent decisions affecting current work:
 - Progress feedback reports each step: validate, load, generate, read, collision, install
 - Helpful error messages map to common error scenarios with actionable suggestions
 
+**Plan 04-04 Decisions (2026-01-23):**
+- Test fixtures must use valid frontmatter (lowercase skill names, proper description lengths)
+- Hook JSON structure requires description + hooks object with array format
+- convertToGeneratedFiles must handle both absolute and relative paths from generation
+- Error assertions use expect().rejects.toThrow() pattern for thrown exceptions
+- sanitizeDomainName removes non-alphanumeric characters (including underscores)
+
 ### Pending Todos
 
 None yet.
@@ -148,9 +155,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-23
-Stopped at: Completed Plan 04-03 - CLI Install Command
+Stopped at: Completed Plan 04-04 - Test Suite (107 tests passing)
 Resume file: None
-Next: Phase 4 has additional plans or move to Phase 5 (Testing & Documentation)
+Next: Phase 4 is complete. Ready for Phase 5 (CLI UX) or Phase 6 (Content Generation)
 
 ## Phase 1 Plans Created
 
@@ -191,5 +198,9 @@ Next: Phase 4 has additional plans or move to Phase 5 (Testing & Documentation)
 | 04-01 | 1 | yes | Validation infrastructure (anti-patterns, collision, diff) | Complete |
 | 04-02 | 2 | yes | Installation system (paths, backup, installer) | Complete |
 | 04-03 | 3 | yes | CLI install command with dry-run mode | Complete |
+| 04-04 | 4 | no | Test suite creation and verification | Complete |
 
-**Phase 4 In Progress:** Validation infrastructure detects anti-patterns (10 patterns), file collisions (SHA256 hash), and generates diffs. Installation system provides path resolution, backup/rollback, and idempotent atomic writes. CLI install command integrates generation, validation, and installation with user-facing feedback.
+**Phase 4 Complete ✓:** Comprehensive test suite with 107 tests covering E2E installation workflow, validation pipeline, CLI commands, installation pipeline (backup/rollback/idempotency), and diff viewing. All tests passing.
+
+**Phase 5: CLI UX (pending)** - Will build enhanced CLI user experience
+**Phase 6: Content Generation (pending)** - Will complete LLM content integration

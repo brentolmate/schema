@@ -220,16 +220,15 @@ describe('Public API E2E', () => {
       await fs.writeFile(existingFilePath, 'OLD CONTENT', 'utf-8');
 
       // Install without force - should fail
-      const noForceResult = await installFiles({
-        domain: ctx.domain,
-        files: generatedFiles,
-        overwrite: false,
-        global: false,
-        targetDir,
-      });
-
-      expect(noForceResult.success).toBe(false);
-      expect(noForceResult.errors.length).toBeGreaterThan(0);
+      await expect(async () => {
+        await installFiles({
+          domain: ctx.domain,
+          files: generatedFiles,
+          overwrite: false,
+          global: false,
+          targetDir,
+        });
+      }).rejects.toThrow();
 
       // Install with force - should succeed
       const forceResult = await installFiles({
@@ -413,11 +412,10 @@ Line 5
 
   describe('Error handling', () => {
     it('should handle missing domain gracefully', async () => {
-      // Try to generate for non-existent domain
-      const result = await generateMethodology('nonexistent-domain', ctx.projectDir);
-
-      expect(result.success).toBe(false);
-      expect(result.errors.length).toBeGreaterThan(0);
+      // Try to generate for non-existent domain - should throw error
+      await expect(async () => {
+        await generateMethodology('nonexistent-domain', ctx.projectDir);
+      }).rejects.toThrow();
     });
 
     it('should handle invalid target directory', async () => {
@@ -426,18 +424,17 @@ Line 5
       const generationResult = await generateMethodology(ctx.domain, ctx.projectDir);
       const generatedFiles = await convertToGeneratedFiles(ctx, generationResult.generated);
 
-      // Try to install to invalid path (e.g., /root/ restricted)
+      // Try to install to invalid path (e.g., /proc/ restricted)
       // Use a readable but non-writable location simulation
-      const result = await installFiles({
-        domain: ctx.domain,
-        files: generatedFiles,
-        overwrite: false,
-        global: false,
-        targetDir: '/proc/invalid-schema-path', // Invalid path on most systems
-      });
-
-      expect(result.success).toBe(false);
-      expect(result.errors.length).toBeGreaterThan(0);
+      await expect(async () => {
+        await installFiles({
+          domain: ctx.domain,
+          files: generatedFiles,
+          overwrite: false,
+          global: false,
+          targetDir: '/proc/invalid-schema-path', // Invalid path on most systems
+        });
+      }).rejects.toThrow();
     });
 
     it('should validate critical patterns before installation', async () => {
@@ -460,18 +457,16 @@ Line 5
       // Verify critical patterns detected
       expect(critical.length).toBeGreaterThan(0);
 
-      // Installation should fail without force flag
-      const result = await installFiles({
-        domain: ctx.domain,
-        files: generatedFiles,
-        overwrite: false,
-        global: false,
-        targetDir,
-      });
-
-      // This may fail due to validation or succeed due to test setup
-      // Just ensure we have error handling
-      expect(result.errors !== undefined || result.success !== undefined).toBe(true);
+      // Installation should fail due to validation
+      await expect(async () => {
+        await installFiles({
+          domain: ctx.domain,
+          files: generatedFiles,
+          overwrite: false,
+          global: false,
+          targetDir,
+        });
+      }).rejects.toThrow();
     });
   });
 });
