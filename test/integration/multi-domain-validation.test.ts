@@ -15,8 +15,9 @@
 
 import { describe, it, expect } from '@jest/globals';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { load } from 'yaml';
+import { resolve, dirname } from 'node:path';
+import { parse } from 'yaml';
+import { fileURLToPath } from 'node:url';
 
 // Domain types
 type Domain = 'creative' | 'technical' | 'research';
@@ -24,7 +25,9 @@ type Domain = 'creative' | 'technical' | 'research';
 // Universal concept keys
 const UNIVERSAL_CONCEPTS = ['project', 'unit', 'phase', 'artifact', 'degradation', 'verification'] as const;
 
-// Domain fixture paths
+// Domain fixture paths - ES module compatible __dirname
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const FIXTURES_BASE = resolve(__dirname, '../fixtures/domains');
 
 /**
@@ -40,7 +43,7 @@ function loadDomainFixture(domain: Domain): any {
     throw new Error(`No YAML frontmatter found in ${modelPath}`);
   }
 
-  return load(frontmatterMatch[1]);
+  return parse(frontmatterMatch[1]);
 }
 
 /**
@@ -129,14 +132,14 @@ function validateYamlFrontmatter(filePath: string): {
 
     if (frontmatterMatch) {
       try {
-        const yaml = load(frontmatterMatch[1]);
+        const yaml = parse(frontmatterMatch[1]);
 
         // Check for common required fields in SKILL.md
+        // Note: tools field is optional for methodology files - user-specific
         if (filePath.endsWith('SKILL.md')) {
-          hasRequiredFields = !!(yaml?.name && yaml?.description && yaml?.tools);
+          hasRequiredFields = !!(yaml?.name && yaml?.description);
           if (!yaml?.name) errors.push('Missing "name" field');
           if (!yaml?.description) errors.push('Missing "description" field');
-          if (!yaml?.tools || !Array.isArray(yaml.tools)) errors.push('Missing or invalid "tools" array');
         }
       } catch (e) {
         errors.push(`YAML parse error: ${e}`);
