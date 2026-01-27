@@ -1,9 +1,7 @@
 ---
-meta:
-  domainName: creative
-  version: 1.0.0
-  extractedAt: 2025-01-27T18:00:00Z
-  extractionMethod: manual
+schema: schema-domain-model/v1
+domain: creative
+generatedAt: 2025-01-27T18:00:00Z
 concepts:
   project:
     name: Portfolio
@@ -46,17 +44,6 @@ concepts:
       - Develop
       - Refine
       - Complete
-    concepts:
-      - name: Concept
-        description: Initial idea generation, research, and vision formation. The spark of creative intention.
-      - name: Sketch
-        description: Preliminary studies, drafts, and material explorations. Testing ideas in tangible form.
-      - name: Develop
-        description: Full execution of the work. Primary creative activity where the vision takes form.
-      - name: Refine
-        description: Polishing, editing, and final adjustments. Bringing the work to its fullest expression.
-      - name: Complete
-        description: Final documentation, presentation preparation, and reflection. Work is ready for sharing.
   artifact:
     name: Artwork Files
     synonyms:
@@ -72,11 +59,6 @@ concepts:
       - Process sketches and studies
       - Artist statements and concept notes
       - Exhibition documentation
-    sources:
-      - Creation sessions
-      - Studio work
-      - Location shoots
-      - Collaborative projects
   degradation:
     name: Style Drift
     synonyms:
@@ -92,12 +74,6 @@ concepts:
       - Technical skills atrophy
       - Inconsistent review process
       - Absence of critical feedback
-    methods:
-      - Regular portfolio review sessions
-      - Critique with trusted peers
-      - Maintaining process documentation
-      - Periodic skill refresh exercises
-      - Revisiting and refining earlier works
   verification:
     name: Critique
     synonyms:
@@ -114,9 +90,108 @@ concepts:
       - Exhibition acceptance
       - Audience feedback integration
       - Technical quality assessment
-examples:
-  - "In creative practice, I build portfolios of artwork that go through concept, sketch, develop, refine, and complete phases. Each artwork becomes part of my portfolio and creates physical or digital artifacts. Over time, style drift can occur without regular practice and critique. I use peer critique, portfolio reviews, and exhibition acceptance as verification methods."
-  - "For photography, I create series of images. Each photo is a unit of work. The phases are pre-visualization, shoot, edit, print. Artifacts are the final prints and digital files. Without consistent practice, my technical eye can degrade. I verify through portfolio reviews and exhibition acceptances."
-  - "As a designer, I work on projects that contain multiple designs. Each design goes through brief, concept, iteration, final delivery. The artifacts are design files and assets. Creative burnout can lead to stale designs. Client feedback and peer reviews serve as verification."
-  - "In visual arts, I build exhibitions composed of individual pieces. Each piece progresses from ideation to sketch to execution to finishing. The outputs are the artworks themselves and documentation. Style inconsistency emerges without focused practice. Critique sessions and gallery acceptance verify quality."
-  - "My creative practice involves creating bodies of work centered around themes. Each work within the body is a complete unit. The creative cycle includes research, studies, creation, refinement, documentation. Artifacts are the works plus process materials. Vision decay happens without regular engagement. Regular critiques and successful exhibitions serve as verification."
+---
+
+# Creative Domain Model
+
+## Overview
+
+This domain organizes work around projects called **Portfolio** (portfolio, collection, series, exhibition, body of work). The atomic unit of work is the **Artwork** (artwork, piece, composition, work, creation). Work progresses through phases: Concept → Sketch → Develop → Refine → Complete. Persistent outputs are **Artwork Files** (artwork files, portfolio pieces, creative outputs, deliverables). Over time, **Style Drift** (style drift, vision decay, creative stagnation, technical inconsistency, loss of coherence) can degrade. Work is verified through **Critique** (critique, review, assessment, feedback, evaluation).
+
+## Universal Concepts
+
+### project: Portfolio
+
+**Domain terminology:** Portfolio
+
+**Also known as:** portfolio, collection, series, exhibition, body of work
+
+A cohesive collection of creative work unified by theme, medium, or narrative arc. Portfolios represent sustained creative exploration and often culminate in exhibitions or publications.
+
+**Completion criteria:**
+- Minimum number of completed pieces
+- Thematic coherence across works
+- Documentation and artist statement
+- Presentation readiness
+
+### unit: Artwork
+
+**Domain terminology:** Artwork
+
+**Also known as:** artwork, piece, composition, work, creation
+
+The smallest atomic creative output that can be evaluated, presented, or published as a complete entity. Each artwork represents a single creative vision from conception to realization.
+
+**Completion criteria:**
+- Core concept or vision realized
+- Technical execution meets artist's standards
+- Documentation captured (process photos, notes)
+- Presentation ready (framed, formatted, or installed)
+
+### phase: Creative Cycle
+
+**Domain terminology:** Creative Cycle
+
+**Also known as:** cycle, stage, step
+
+The iterative process through which creative work develops, from initial spark to final realization.
+
+**Typical sequence:**
+Concept → Sketch → Develop → Refine → Complete
+
+### artifact: Artwork Files
+
+**Domain terminology:** Artwork Files
+
+**Also known as:** artwork files, portfolio pieces, creative outputs, deliverables
+
+Tangible outputs of the creative process in various formats depending on medium and intended presentation.
+
+**Formats:**
+- Digital image files (RAW, PSD, TIFF)
+- Physical artworks (canvas, sculpture, installation)
+- Documentation photos
+- Process sketches and studies
+- Artist statements and concept notes
+- Exhibition documentation
+
+### degradation: Style Drift
+
+**Domain terminology:** Style Drift
+
+**Also known as:** style drift, vision decay, creative stagnation, technical inconsistency, loss of coherence
+
+The gradual erosion of creative vision, technical quality, or thematic coherence over time without sustained attention.
+
+**Sources/symptoms:**
+- Extended breaks from practice
+- Loss of clear artistic vision
+- Technical skills atrophy
+- Inconsistent review process
+- Absence of critical feedback
+
+### verification: Critique
+
+**Domain terminology:** Critique
+
+**Also known as:** critique, review, assessment, feedback, evaluation
+
+The process of evaluating creative work against artistic standards, personal vision, and external feedback to determine completion and quality.
+
+**Verification methods:**
+- Peer critique sessions
+- Self-reflection against initial concept
+- Portfolio review with mentors
+- Exhibition acceptance
+- Audience feedback integration
+- Technical quality assessment
+
+## Typical Workflow
+
+The typical Portfolio follows this sequence:
+
+1. Concept
+2. Sketch
+3. Develop
+4. Refine
+5. Complete
