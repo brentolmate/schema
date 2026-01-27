@@ -61,11 +61,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Multi-Domain Proof
 
-- [ ] **PROOF-01**: System generates working methodology for Domain 1
-- [ ] **PROOF-02**: System generates working methodology for Domain 2
-- [ ] **PROOF-03**: System generates working methodology for Domain 3
-- [ ] **PROOF-04**: All three domains are meaningfully different (not minor variations)
-- [ ] **PROOF-05**: Generated systems pass their own validation checks
+- [x] **PROOF-01**: System generates working methodology for Domain 1
+- [x] **PROOF-02**: System generates working methodology for Domain 2
+- [x] **PROOF-03**: System generates working methodology for Domain 3
+- [x] **PROOF-04**: All three domains are meaningfully different (not minor variations)
+- [x] **PROOF-05**: Generated systems pass their own validation checks
 
 ## v2 Requirements
 
