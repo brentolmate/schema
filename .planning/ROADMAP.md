@@ -145,7 +145,15 @@ Plans:
 5. Each generated system passes its own validation checks
 6. User can use generated systems in Claude Code
 
-**Plans**: TBD
+**Plans**: 4 plans in 2 waves
+
+**Status:** 🔄 In Progress
+
+Plans:
+- [ ] 05-01-PLAN.md — Creative domain: interview → generate → install + test fixtures
+- [ ] 05-02-PLAN.md — Technical domain: interview → generate → install + test fixtures
+- [ ] 05-03-PLAN.md — Research domain: interview → generate → install + test fixtures
+- [ ] 05-04-PLAN.md — Multi-domain validation tests + PROOF.md comparison matrix
 
 ---
 
@@ -179,5 +187,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Templates & Structural Generation | 4/4 | ✅ Complete | 2026-01-22 |
 | 3. LLM Content & Hybrid Pipeline | 3/3 | ✅ Complete | 2026-01-22 |
 | 4. Validation & Installation | 4/4 | ✅ Complete | 2026-01-22 |
-| 5. Multi-Domain Proof | 0/TBD | Not started | - |
+| 5. Multi-Domain Proof | 0/4 | 🔄 In Progress | - |
 | 6. CLI Polish | 0/TBD | Not started | - |
