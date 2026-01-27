@@ -1,0 +1,58 @@
+{
+  "domain": "creative",
+  "schemaVersion": "1.0.0",
+  "universalConcepts": {
+    "project": {
+      "name": "Portfolio",
+      "synonyms": ["portfolio", "collection", "series", "exhibition", "body of work"],
+      "hasCompletionCriteria": true
+    },
+    "unit": {
+      "name": "Artwork",
+      "synonyms": ["artwork", "piece", "composition", "work", "creation"],
+      "hasCompletionCriteria": true
+    },
+    "phase": {
+      "name": "Creative Cycle",
+      "synonyms": ["cycle", "stage", "step"],
+      "hasOrdering": true,
+      "phases": ["Concept", "Sketch", "Develop", "Refine", "Complete"]
+    },
+    "artifact": {
+      "name": "Artwork Files",
+      "synonyms": ["artwork files", "portfolio pieces", "creative outputs", "deliverables"],
+      "hasFormats": true
+    },
+    "degradation": {
+      "name": "Style Drift",
+      "synonyms": ["style drift", "vision decay", "creative stagnation", "technical inconsistency", "loss of coherence"],
+      "hasSources": true
+    },
+    "verification": {
+      "name": "Critique",
+      "synonyms": ["critique", "review", "assessment", "feedback", "evaluation"],
+      "hasMethods": true
+    }
+  },
+  "expectedFiles": [
+    "SKILL.md",
+    "CONTEXT.md",
+    "PROJECT.md",
+    "REQUIREMENTS.md",
+    "ROADMAP.md",
+    "STATE.md",
+    "hook.json",
+    "agents/concept.md",
+    "agents/sketch.md",
+    "agents/develop.md",
+    "agents/refine.md",
+    "agents/complete.md"
+  ],
+  "validationExpectations": {
+    "yamlFrontmatterValid": true,
+    "allConceptsMapped": true,
+    "noCriticalAntiPatterns": true,
+    "installable": true,
+    "skillDescriptionLength": "warning: empty or short description"
+  }
+}
