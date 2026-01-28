@@ -6,29 +6,33 @@ A meta-system that generates domain-specific methodology implementations for Cla
 
 Where GSD solves context rot for code, SCHEMA solves methodology creation for everything else.
 
+**Current State:** v1.0 shipped. The smallest system that can generate working methodology systems for multiple diverse domains has been successfully implemented and validated across three orthogonal cognitive modes (creative, technical, research).
+
 ## Core Value
 
 The smallest system that can generate working methodology systems for multiple diverse domains—proving that "structure that enables structure" is a universal pattern, not a code-specific one.
+
+**Hypothesis Validated:** The same six universal concepts (project, unit, phase, artifact, degradation, verification) map coherently to diverse domain terminologies while maintaining consistent structural patterns.
 
 ## Requirements
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Conversational discovery interview that extracts domain understanding through thread-following (not checklists) — v1.0
+- ✓ Universal concept extraction: project, unit, phase, artifact, degradation, verification — v1.0
+- ✓ Template-based system architecture (provides structure consistency across domains) — v1.0
+- ✓ LLM-driven domain content generation (agent prompts, verification criteria, interview flow) — v1.0
+- ✓ Claude Code skill generation with valid frontmatter and command definitions — v1.0
+- ✓ Subagent generation with scoped tool permissions and context budgets — v1.0
+- ✓ Hook generation for session-start, post-tool-use, and verification gates — v1.0
+- ✓ State file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md, unit-level docs) — v1.0
+- ✓ Installation mechanism to `~/.claude/skills/schema/{domain}/` — v1.0
+- ✓ Validation that generated systems work end-to-end — v1.0
+- ✓ Multi-domain proof (≥3 diverse domains with working generated systems) — v1.0
 
 ### Active
 
-- [ ] Conversational discovery interview that extracts domain understanding through thread-following (not checklists)
-- [ ] Universal concept extraction: project, unit, phase, artifact, degradation, verification
-- [ ] Template-based system architecture (provides structure consistency across domains)
-- [ ] LLM-driven domain content generation (agent prompts, verification criteria, interview flow)
-- [ ] Claude Code skill generation with valid frontmatter and command definitions
-- [ ] Subagent generation with scoped tool permissions and context budgets
-- [ ] Hook generation for session-start, post-tool-use, and verification gates
-- [ ] State file templates (PROJECT.md, STATE.md, ROADMAP.md, REQUIREMENTS.md, unit-level docs)
-- [ ] Installation mechanism to `~/.claude/skills/schema/{domain}/`
-- [ ] Validation that generated systems work end-to-end
-- [ ] Multi-domain proof (≥3 diverse domains with working generated systems)
+(None yet — planning v1.1)
 
 ### Out of Scope
 
@@ -53,6 +57,12 @@ SCHEMA dogfoods its own patterns. The meta-system uses:
 
 **Why this matters:** People doing complex knowledge work across multiple AI sessions face a choice: wing it (inconsistent garbage), build custom systems (requires expertise they don't have), or force-fit code tools into non-code domains (friction and misalignment). SCHEMA gives them a fourth option: have SCHEMA generate a custom methodology system for their specific domain.
 
+**v1.0 Shipped State:**
+- 19,634 lines of TypeScript
+- 162 tests passing (100%)
+- Three proof domains installed: creative (Portfolio/Artwork), technical (API Development/Endpoint), research (Market Research/Study Activity)
+- All 35 requirements satisfied
+
 ## Constraints
 
 - **Claude Code compatibility**: All generated systems must use Claude Code's native skill/subagent/hook format — no custom formats or interpreters
@@ -66,11 +76,16 @@ SCHEMA dogfoods its own patterns. The meta-system uses:
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Conversational vs. checklist interview | Checklists get answers to the wrong questions; thread-following surfaces what matters | — Pending |
-| Hybrid generation (templates + LLM) | Templates ensure structural consistency; LLM provides domain intelligence | — Pending |
-| Universal concepts (project/unit/phase/etc.) | These patterns are domain-agnostic; mapping them is how SCHEMA generalizes | — Pending |
-| Claude Code native format | Don't reinvent the wheel; leverage existing skill/subagent/hook system | — Pending |
-| Multi-domain proof as v1 criteria | Single domain could be a fluke; multi-domain proves the universal pattern | — Pending |
+| Conversational vs. checklist interview | Checklists get answers to the wrong questions; thread-following surfaces what matters | ✓ Validated |
+| Hybrid generation (templates + LLM) | Templates ensure structural consistency; LLM provides domain intelligence | ✓ Validated |
+| Universal concepts (project/unit/phase/etc.) | These patterns are domain-agnostic; mapping them is how SCHEMA generalizes | ✓ Validated |
+| Claude Code native format | Don't reinvent the wheel; leverage existing skill/subagent/hook system | ✓ Validated |
+| Multi-domain proof as v1 criteria | Single domain could be a fluke; multi-domain proves the universal pattern | ✓ Validated |
+| Custom Eta delimiters {{ }} | Prevent conflicts with YAML frontmatter in templates | ✓ Good |
+| SHA256 for content comparison | More reliable than mtime for collision detection | ✓ Good |
+| Inquirer for CLI prompts | Provides rich interactive experience with validation | ✓ Good |
+| ES modules throughout | Modern Node.js, requires fileURLToPath for tests | ✓ Good |
+| First-run tutorial with preset domains | Faster walkthrough than interactive prompts | ✓ Good |
 
 ---
-*Last updated: 2026-01-21 after initialization*
+*Last updated: 2026-01-28 after v1.0 milestone*
