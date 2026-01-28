@@ -10,6 +10,7 @@ import { Command } from 'commander';
 import { interviewCmd } from '../commands/interview.js';
 import { generateCmd } from '../commands/generate.js';
 import { installCmd } from '../commands/install.js';
+import { wizardCmd } from '../commands/wizard.js';
 
 const PACKAGE_VERSION = '0.1.0';
 
@@ -19,7 +20,8 @@ export const program = new Command();
 program
   .name('schema')
   .description('Generate domain-specific methodology implementations for Claude Code')
-  .version(PACKAGE_VERSION);
+  .version(PACKAGE_VERSION)
+  .addHelpText('after', '\nRun "schema wizard" for interactive guided help.\n');
 
 // =============================================================================
 // Workflow Command Groups (new namespace structure)
@@ -33,6 +35,9 @@ program.addCommand(generateCmd);
 
 // Add install workflow group
 program.addCommand(installCmd);
+
+// Add wizard command
+program.addCommand(wizardCmd);
 
 // =============================================================================
 // Backward Compatibility Enhancement

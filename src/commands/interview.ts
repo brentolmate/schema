@@ -10,6 +10,7 @@ import { Command } from 'commander';
 import { runInterview } from '../interview/index.js';
 import { saveDomainModel, domainModelExists, listDomainModels } from '../utils/fs.js';
 import { CliError, formatCliError, ErrorCategory } from '../cli/errors.js';
+import { showHint, createHintContext } from '../cli/hints.js';
 import chalk from 'chalk';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
@@ -59,13 +60,15 @@ export async function startInterview(
     console.log(chalk.green('Domain model saved successfully!'));
     console.log(chalk.bold('='.repeat(60)));
     console.log(`\n  ${chalk.bold('Domain:')} ${domainModel.meta.domainName}`);
-    console.log(`  ${chalk.bold('File:')}   ${savedPath}`);
-    console.log(`\n  You can now use this model for further processing.`);
-    console.log(`  Run "schema help" to see available commands.\n`);
+    console.log(`  ${chalk.bold('File:')}   ${savedPath}\n`);
+
+    // Show contextual hint
+    showHint(createHintContext('interview/start', 'success', domainModel.meta.domainName));
 
   } catch (error) {
     if (error instanceof CliError) {
       console.error('\n' + formatCliError(error));
+      showHint(createHintContext('interview/start', 'error'));
     } else if (error instanceof Error) {
       const cliError = new CliError(
         error.message,
@@ -75,6 +78,7 @@ export async function startInterview(
         'During interview execution'
       );
       console.error('\n' + formatCliError(cliError));
+      showHint(createHintContext('interview/start', 'error'));
 
       // Provide helpful suggestions for common errors
       if (error.message.includes('ANTHROPIC_API_KEY')) {
@@ -103,8 +107,8 @@ export async function listInterviews(projectDir: string): Promise<void> {
     const domains = await listDomainModels(projectDir);
 
     if (domains.length === 0) {
-      console.log(chalk.dim('\nNo domain models found.'));
-      console.log(chalk.dim('Run "schema interview start <domain>" to create one.\n'));
+      console.log(chalk.dim('\nNo domain models found.\n'));
+      showHint(createHintContext('interview/list', 'empty'));
       return;
     }
 

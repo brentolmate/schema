@@ -28,6 +28,7 @@ import { resolveInstallPath } from '../installation/paths.js';
 import { domainModelExists, loadDomainModel } from '../utils/fs.js';
 import { generateMethodology } from '../generation/orchestrator.js';
 import { CliError, formatCliError, ErrorCategory } from '../cli/errors.js';
+import { showHint, createHintContext } from '../cli/hints.js';
 import chalk from 'chalk';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
@@ -578,7 +579,16 @@ installCmd
       const result = await installDomain(domain, options, process.cwd());
       console.log(formatInstallResult(result, domain));
 
-      if (!result.success) {
+      if (result.success) {
+        // Show hint after successful installation
+        showHint(createHintContext('install', 'success', domain));
+      } else {
+        // Show hint based on error type
+        if (result.collisions && result.collisions.differs.length > 0) {
+          showHint(createHintContext('install', 'collision', domain));
+        } else if (result.criticalPatterns.length > 0) {
+          showHint(createHintContext('install', 'error', domain));
+        }
         process.exit(1);
       }
     } catch (error) {
@@ -625,7 +635,14 @@ installCmd
       const result = await previewInstall(domain, options, process.cwd());
       console.log(formatInstallResult(result, domain));
 
-      if (!result.success) {
+      if (result.success) {
+        // Show hint after preview
+        showHint(createHintContext('install/preview', 'success', domain));
+      } else {
+        // Show hint based on error type
+        if (result.collisions && result.collisions.differs.length > 0) {
+          showHint(createHintContext('install/preview', 'collision', domain));
+        }
         process.exit(1);
       }
     } catch (error) {

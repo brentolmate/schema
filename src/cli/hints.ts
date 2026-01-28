@@ -10,7 +10,7 @@ import chalk from 'chalk';
 /**
  * Possible states for hint context
  */
-export type HintState = 'success' | 'error' | 'partial';
+export type HintState = 'success' | 'error' | 'partial' | 'collision' | 'empty' | 'missing-model';
 
 /**
  * Context for hint display

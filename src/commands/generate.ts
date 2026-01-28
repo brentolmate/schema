@@ -9,6 +9,7 @@
 import { Command } from 'commander';
 import { GenerationOrchestrator } from '../generation/orchestrator.js';
 import { CliError, formatCliError, ErrorCategory, domainNotFound } from '../cli/errors.js';
+import { showHint, createHintContext } from '../cli/hints.js';
 import chalk from 'chalk';
 
 /**
@@ -49,6 +50,8 @@ export async function generateDomain(
       console.log(orchestrator.formatDryRunPreview(result, domain));
     } else {
       console.log(orchestrator.formatSummary(result, domain));
+      // Show contextual hint after successful generation
+      showHint(createHintContext('generate', 'success', domain));
     }
 
   } catch (error) {
@@ -68,7 +71,7 @@ export async function generateDomain(
 
       // Provide helpful suggestions for common errors
       if (error.message.includes('Domain model not found')) {
-        console.error(chalk.dim('\nSuggestion: Run "schema interview ' + domain + '" to create a domain model first.'));
+        showHint(createHintContext('generate', 'missing-model', domain));
       } else if (error.message.includes('ANTHROPIC_API_KEY')) {
         console.error(chalk.dim('\nSuggestion: Set the ANTHROPIC_API_KEY environment variable:'));
         console.error(chalk.dim('   export ANTHROPIC_API_KEY=your_key_here'));
@@ -104,6 +107,7 @@ export async function validateDomain(
     await generateDomain(domain, projectDir, { dryRun: true, useContent: options.useContent });
 
     console.log(chalk.green('\nValidation complete.\n'));
+    showHint(createHintContext('generate/validate', 'success', domain));
 
   } catch (error) {
     if (error instanceof CliError) {
