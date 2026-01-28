@@ -1,10 +1,13 @@
 /**
- * Install Command
+ * Install Command Module
  *
  * CLI command for installing generated methodology files to Claude Code skills directory.
  * Supports dry-run mode for previewing changes before writing.
+ *
+ * Refactored for namespace structure with workflow-based command grouping.
  */
 
+import { Command } from 'commander';
 import type {
   GeneratedFile,
   GeneratedFileType,
@@ -24,6 +27,8 @@ import {
 import { resolveInstallPath } from '../installation/paths.js';
 import { domainModelExists, loadDomainModel } from '../utils/fs.js';
 import { generateMethodology } from '../generation/orchestrator.js';
+import { CliError, formatCliError, ErrorCategory } from '../cli/errors.js';
+import chalk from 'chalk';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
@@ -130,7 +135,7 @@ async function convertToGeneratedFiles(
       });
     } catch (error) {
       // Skip files that can't be read
-      console.warn(`Warning: Could not read file ${filePath}, skipping`);
+      console.warn(chalk.yellow(`Warning: Could not read file ${filePath}, skipping`));
     }
   }
 
@@ -175,23 +180,29 @@ export async function loadAndValidateModel(
     return await loadDomainModel(domain, projectDir);
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(
-        `Failed to load domain model: ${error.message}`
+      throw new CliError(
+        `Failed to load domain model: ${error.message}`,
+        ErrorCategory.VALIDATION,
+        false,
+        'Check the domain model file exists and is valid'
       );
     }
-    throw new Error('Failed to load domain model: Unknown error');
+    throw new CliError(
+      'Failed to load domain model: Unknown error',
+      ErrorCategory.SYSTEM
+    );
   }
 }
 
 /**
- * Execute the install command
+ * Install methodology files for a domain
  *
  * @param domain - Domain name to install
  * @param options - Install command options
  * @param projectDir - Project directory
  * @returns Install result
  */
-export async function install(
+export async function installDomain(
   domain: string,
   options: InstallCommandOptions,
   projectDir: string
@@ -217,7 +228,7 @@ export async function install(
 
   try {
     // Step 1: Validate domain exists
-    reportProgress('validate', `Checking domain model for '${domain}'...`);
+    reportProgress('validate', chalk.cyan(`Checking domain model for '${domain}'...`));
     const domainError = await validateDomainExists(domain, projectDir);
     if (domainError) {
       result.error = domainError;
@@ -225,11 +236,11 @@ export async function install(
     }
 
     // Step 2: Load domain model
-    reportProgress('load', 'Loading domain model...');
+    reportProgress('load', chalk.cyan('Loading domain model...'));
     await loadAndValidateModel(domain, projectDir);
 
     // Step 3: Generate methodology files
-    reportProgress('generate', 'Generating methodology files...');
+    reportProgress('generate', chalk.cyan('Generating methodology files...'));
     const generationResult = await generateMethodology(domain, projectDir, {
       dryRun: false,
       useContent: options.useContent,
@@ -250,7 +261,7 @@ export async function install(
     }
 
     // Step 4: Read generated files
-    reportProgress('read', 'Reading generated files...');
+    reportProgress('read', chalk.cyan('Reading generated files...'));
     const sanitizedDomain = domain
       .toLowerCase()
       .replace(/\s+/g, '-')
@@ -273,7 +284,7 @@ export async function install(
     }
 
     // Step 5: Run anti-pattern validation
-    reportProgress('validate', 'Running anti-pattern detection...');
+    reportProgress('validate', chalk.cyan('Running anti-pattern detection...'));
     const allPatterns = detectAllAntiPatterns(generatedFiles);
     const { critical, advisory } = groupWarningsBySeverity(allPatterns);
     result.criticalPatterns = critical;
@@ -285,7 +296,7 @@ export async function install(
     }
 
     // Step 6: Check collisions
-    reportProgress('collision', 'Checking file collisions...');
+    reportProgress('collision', chalk.cyan('Checking file collisions...'));
     const targetPath = options.target ?? resolveInstallPath(domain, {
       global: true,
     });
@@ -296,7 +307,7 @@ export async function install(
 
     // Step 7: Execute installation or preview
     if (options.dryRun) {
-      reportProgress('preview', 'Generating preview...');
+      reportProgress('preview', chalk.cyan('Generating preview...'));
 
       result.wouldCreate = collisions.safe.map(f => path.join(targetPath, f.relativePath));
       result.wouldOverwrite = collisions.differs.map(c => c.targetPath);
@@ -314,7 +325,7 @@ export async function install(
     }
 
     // Step 8: Perform installation
-    reportProgress('install', 'Installing files...');
+    reportProgress('install', chalk.cyan('Installing files...'));
 
     const installResult: InstallationResult = await installFiles({
       domain,
@@ -343,6 +354,28 @@ export async function install(
 }
 
 /**
+ * Preview installation changes without writing files
+ *
+ * @param domain - Domain name to preview
+ * @param options - Install command options (dryRun will be set to true, force ignored)
+ * @param projectDir - Project directory
+ * @returns Install result with preview information
+ */
+export async function previewInstall(
+  domain: string,
+  options: Omit<InstallCommandOptions, 'dryRun' | 'force'> & { force?: boolean },
+  projectDir: string
+): Promise<InstallResult> {
+  // Force is always false for preview (dry-run mode)
+  return installDomain(domain, { ...options, dryRun: true, force: false }, projectDir);
+}
+
+/**
+ * Backward compatibility alias for installDomain
+ */
+export { installDomain as install };
+
+/**
  * Format install result for CLI display
  *
  * @param result - Install result
@@ -356,81 +389,81 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
     if (result.wouldCreate.length > 0 || result.wouldOverwrite.length > 0) {
       // Dry-run output
       lines.push(`\n${'='.repeat(60)}`);
-      lines.push(`Installation preview for '${domain}'`);
+      lines.push(chalk.bold(`Installation preview for '${domain}'`));
       lines.push('='.repeat(60));
 
       if (result.targetPath) {
-        lines.push(`\n  Target: ${result.targetPath}\n`);
+        lines.push(`\n  ${chalk.dim('Target:')} ${result.targetPath}\n`);
       }
 
       if (result.wouldCreate.length > 0) {
-        lines.push(`  Files to create (${result.wouldCreate.length}):`);
+        lines.push(`  ${chalk.cyan('Files to create')} (${result.wouldCreate.length}):`);
         for (const file of result.wouldCreate) {
-          lines.push(`    + ${path.basename(file)}`);
+          lines.push(`    ${chalk.green('+')} ${path.basename(file)}`);
         }
         lines.push('');
       }
 
       if (result.wouldOverwrite.length > 0) {
-        lines.push(`  Files to overwrite (${result.wouldOverwrite.length}):`);
+        lines.push(`  ${chalk.yellow('Files to overwrite')} (${result.wouldOverwrite.length}):`);
         for (const file of result.wouldOverwrite) {
-          lines.push(`    ~ ${path.basename(file)}`);
+          lines.push(`    ${chalk.yellow('~')} ${path.basename(file)}`);
         }
         lines.push('');
       }
 
       if (result.skipped.length > 0) {
-        lines.push(`  Unchanged files (${result.skipped.length}):`);
+        lines.push(`  ${chalk.dim('Unchanged files')} (${result.skipped.length}):`);
         for (const file of result.skipped) {
-          lines.push(`    = ${path.basename(file)}`);
+          lines.push(`    ${chalk.dim('=')} ${path.basename(file)}`);
         }
         lines.push('');
       }
 
-      lines.push('  Dry-run complete. No files written.');
+      lines.push(chalk.dim('  Dry-run complete. No files written.'));
       lines.push('='.repeat(60) + '\n');
     } else if (result.installed.length > 0) {
       // Success output
       lines.push(`\n${'='.repeat(60)}`);
-      lines.push(`Installation complete for '${domain}'`);
+      lines.push(chalk.bold(chalk.green(`Installation complete for '${domain}'`)));
       lines.push('='.repeat(60));
 
       if (result.targetPath) {
-        lines.push(`\n  Target: ${result.targetPath}\n`);
+        lines.push(`\n  ${chalk.dim('Target:')} ${result.targetPath}\n`);
       }
 
-      lines.push(`  Installed ${result.installed.length} file(s):`);
+      lines.push(`  ${chalk.green('Installed')} ${result.installed.length} file(s):`);
       for (const file of result.installed) {
-        lines.push(`    ✓ ${path.basename(file)}`);
+        lines.push(`    ${chalk.green('✓')} ${path.basename(file)}`);
       }
       lines.push('');
 
       if (result.skipped.length > 0) {
-        lines.push(`  Skipped ${result.skipped.length} unchanged file(s).`);
+        lines.push(`  ${chalk.dim(`Skipped ${result.skipped.length} unchanged file(s).`)}`);
       }
 
       lines.push('='.repeat(60) + '\n');
     } else {
-      lines.push('\nNo files needed to be installed.\n');
+      lines.push(chalk.dim('\nNo files needed to be installed.\n'));
     }
   } else {
     lines.push(`\n${'='.repeat(60)}`);
-    lines.push('Installation failed');
+    lines.push(chalk.red('Installation failed'));
     lines.push('='.repeat(60) + '\n');
 
     if (result.error) {
-      lines.push(`  ${result.error}\n`);
+      lines.push(`  ${chalk.red(result.error)}\n`);
     }
   }
 
   // Show critical anti-patterns
   if (result.criticalPatterns.length > 0) {
-    lines.push('  Critical errors:');
+    lines.push(chalk.red('  Critical errors:'));
     for (const pattern of result.criticalPatterns) {
-      lines.push(`    ❌ ${pattern.pattern}: ${pattern.description}`);
-      lines.push(`       File: ${pattern.file}`);
+      lines.push(`    ${chalk.red('X')} ${pattern.pattern}: ${pattern.description}`);
+      lines.push(`       ${chalk.dim('File:')} ${pattern.file}`);
       if (pattern.suggestion) {
-        lines.push(`       Fix: ${pattern.suggestion}`);
+        lines.push(`       ${chalk.dim('Fix:')} ${pattern.suggestion}`);
       }
     }
     lines.push('');
@@ -438,12 +471,12 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
 
   // Show advisory warnings
   if (result.advisoryPatterns.length > 0) {
-    lines.push(`  Warnings (${result.advisoryPatterns.length}):`);
+    lines.push(chalk.yellow(`  Warnings (${result.advisoryPatterns.length}):`));
     for (const pattern of result.advisoryPatterns) {
-      lines.push(`    ⚠️  ${pattern.pattern}: ${pattern.description}`);
-      lines.push(`       File: ${pattern.file}`);
+      lines.push(`    ${chalk.yellow('⚠')} ${pattern.pattern}: ${pattern.description}`);
+      lines.push(`       ${chalk.dim('File:')} ${pattern.file}`);
       if (pattern.suggestion) {
-        lines.push(`       Suggestion: ${pattern.suggestion}`);
+        lines.push(`       ${chalk.dim('Suggestion:')} ${pattern.suggestion}`);
       }
     }
     lines.push('');
@@ -452,7 +485,7 @@ export function formatInstallResult(result: InstallResult, domain: string): stri
   if (result.warnings.length > 0) {
     lines.push('  Additional warnings:');
     for (const warning of result.warnings) {
-      lines.push(`    ⚠️  ${warning}`);
+      lines.push(`    ${chalk.yellow('⚠')} ${warning}`);
     }
     lines.push('');
   }
@@ -525,3 +558,94 @@ export function getHelpfulErrorMessage(errorCode: string, context?: string): str
 
   return messages[errorCode] || 'An unknown error occurred.';
 }
+
+/**
+ * Install command group for Commander.js
+ */
+export const installCmd = new Command('install')
+  .description('Installation commands for methodology files');
+
+// Default install command (installs methodology files)
+installCmd
+  .argument('<domain>', 'Domain name to install')
+  .option('-d, --dry-run', 'Preview changes without writing files', false)
+  .option('-f, --force', 'Overwrite existing files without prompting', false)
+  .option('-t, --target <path>', 'Custom target directory for installation')
+  .option('--use-content', 'Enable LLM-generated domain-specific content', false)
+  .description('Install generated methodology to Claude Code skills directory')
+  .action(async (domain: string, options: InstallCommandOptions) => {
+    try {
+      const result = await installDomain(domain, options, process.cwd());
+      console.log(formatInstallResult(result, domain));
+
+      if (!result.success) {
+        process.exit(1);
+      }
+    } catch (error) {
+      if (error instanceof CliError) {
+        console.error('\n' + formatCliError(error));
+      } else if (error instanceof Error) {
+        const cliError = new CliError(
+          error.message,
+          ErrorCategory.INSTALLATION,
+          false,
+          undefined,
+          'During installation'
+        );
+        console.error('\n' + formatCliError(cliError));
+
+        // Provide helpful suggestions for common errors
+        if (error.message.includes('Domain model not found')) {
+          console.error(chalk.dim('\nSuggestion: Run "schema interview ' + domain + '" to create a domain model first.'));
+        } else if (error.message.includes('ANTHROPIC_API_KEY')) {
+          console.error(chalk.dim('\nSuggestion: Set the ANTHROPIC_API_KEY environment variable:'));
+          console.error(chalk.dim('   export ANTHROPIC_API_KEY=your_key_here'));
+        } else if (error.message.includes('EACCES') || error.message.includes('permission')) {
+          console.error(chalk.dim('\nSuggestion: Check file permissions for the Claude Code skills directory.'));
+          console.error(chalk.dim('   Try running with sudo or install to a local directory with --target.'));
+        } else if (error.message.includes('collision')) {
+          console.error(chalk.dim('\nSuggestion: Run "schema install ' + domain + ' --dry-run" to see what would change.'));
+          console.error(chalk.dim('   Use --force to overwrite existing files.'));
+        }
+      } else {
+        console.error(chalk.red('\nAn unknown error occurred during installation.'));
+      }
+      process.exit(1);
+    }
+  });
+
+// Preview subcommand (alias for dry-run)
+installCmd
+  .command('preview <domain>')
+  .option('-t, --target <path>', 'Custom target directory for installation')
+  .option('--use-content', 'Enable LLM-generated domain-specific content', false)
+  .description('Preview installation changes without writing files')
+  .action(async (domain: string, options: Omit<InstallCommandOptions, 'dryRun' | 'force'>) => {
+    try {
+      const result = await previewInstall(domain, options, process.cwd());
+      console.log(formatInstallResult(result, domain));
+
+      if (!result.success) {
+        process.exit(1);
+      }
+    } catch (error) {
+      if (error instanceof CliError) {
+        console.error('\n' + formatCliError(error));
+      } else if (error instanceof Error) {
+        const cliError = new CliError(
+          error.message,
+          ErrorCategory.INSTALLATION,
+          false,
+          undefined,
+          'During preview'
+        );
+        console.error('\n' + formatCliError(cliError));
+      } else {
+        console.error(chalk.red('\nAn unknown error occurred during preview.'));
+      }
+      process.exit(1);
+    }
+  });
+
+// Make installCmd the default export
+export default installCmd;

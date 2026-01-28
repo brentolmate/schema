@@ -1,9 +1,12 @@
 /**
- * Install Command
+ * Install Command Module
  *
  * CLI command for installing generated methodology files to Claude Code skills directory.
  * Supports dry-run mode for previewing changes before writing.
+ *
+ * Refactored for namespace structure with workflow-based command grouping.
  */
+import { Command } from 'commander';
 import type { GeneratedFile, AntiPatternWarning, CollisionGroups } from '../installation/types.js';
 /**
  * Options for the install command
@@ -62,14 +65,29 @@ export declare function validateDomainExists(domain: string, projectDir: string)
  */
 export declare function loadAndValidateModel(domain: string, projectDir: string): Promise<import("../interview/types.js").DomainModelIR>;
 /**
- * Execute the install command
+ * Install methodology files for a domain
  *
  * @param domain - Domain name to install
  * @param options - Install command options
  * @param projectDir - Project directory
  * @returns Install result
  */
-export declare function install(domain: string, options: InstallCommandOptions, projectDir: string): Promise<InstallResult>;
+export declare function installDomain(domain: string, options: InstallCommandOptions, projectDir: string): Promise<InstallResult>;
+/**
+ * Preview installation changes without writing files
+ *
+ * @param domain - Domain name to preview
+ * @param options - Install command options (dryRun will be set to true, force ignored)
+ * @param projectDir - Project directory
+ * @returns Install result with preview information
+ */
+export declare function previewInstall(domain: string, options: Omit<InstallCommandOptions, 'dryRun' | 'force'> & {
+    force?: boolean;
+}, projectDir: string): Promise<InstallResult>;
+/**
+ * Backward compatibility alias for installDomain
+ */
+export { installDomain as install };
 /**
  * Format install result for CLI display
  *
@@ -94,4 +112,9 @@ export declare function formatPreviewWithDiffs(result: InstallResult, generatedF
  * @returns Helpful error message with suggestions
  */
 export declare function getHelpfulErrorMessage(errorCode: string, context?: string): string;
+/**
+ * Install command group for Commander.js
+ */
+export declare const installCmd: Command;
+export default installCmd;
 //# sourceMappingURL=install.d.ts.map
