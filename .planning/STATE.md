@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 6 of 6 (CLI Polish)
-Plan: 3 of 4 in current phase
-Status: In progress
-Last activity: 2026-01-28 — Completed 06-03 - Interactive Help System
+Plan: 4 of 4 in current phase
+Status: Phase complete
+Last activity: 2026-01-28 — Completed 06-04 - First-Run Tutorial
 
-Progress: [██████████████████░] 92% (Plan 25 of 26 complete)
+Progress: [████████████████████] 100% (All 26 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 25
-- Average duration: 3.7 minutes
-- Total execution time: ~93 minutes
+- Total plans completed: 26
+- Average duration: 3.8 minutes
+- Total execution time: ~99 minutes
 
 **By Phase:**
 
@@ -32,11 +32,11 @@ Progress: [██████████████████░] 92% (Plan 
 | 3 | 3 | 3 | 5 min |
 | 4 | 4 | 4 | 4.5 min |
 | 5 | 4 | 4 | 2.3 min |
-| 6 | 3 | 3 | 2.7 min |
+| 6 | 4 | 4 | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-02 (2 min), 05-03 (3 min), 05-04 (4 min), 06-01 (2 min), 06-02 (4 min), 06-03 (3 min)
-- Trend: On track
+- Last 5 plans: 05-04 (4 min), 06-01 (2 min), 06-02 (4 min), 06-03 (3 min), 06-04 (6 min)
+- Trend: Complete
 
 *Updated after each plan completion*
 
@@ -193,6 +193,13 @@ Recent decisions affecting current work:
 - Hints are command:state keyed with fallback to generic command state (interview/start:success, generate:success, install:success)
 - Wizard loop pattern: confirm() after each action to continue or exit
 
+**Plan 06-04 Decisions (2026-01-28):**
+- Tutorial uses preset DomainModelIR instead of interactive prompts - faster walkthrough
+- Three preset domains cover different cognitive modes (personal/organizing, planning/coordination, goal-oriented)
+- Cleanup removes all artifacts: .planning/domains, .planning/generated, skills directory
+- First-run detection only on bare 'schema' command (no args)
+- Tutorial mentions advanced features exist without explaining them (progressive disclosure)
+
 ### Pending Todos
 
 None yet.
@@ -204,9 +211,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 06-03 - Interactive Help System
+Stopped at: Completed 06-04 - First-Run Tutorial (All plans complete)
 Resume file: None
-Next: 06-04 - Help enhancement (final phase plan)
+Next: PROJECT COMPLETE - Ready for v0.1.0 release
 
 ## Phase 1 Plans Created
 
@@ -269,4 +276,6 @@ Next: 06-04 - Help enhancement (final phase plan)
 | 06-01 | 1 | yes | CLI UX infrastructure (CliError, chalk formatting) | Complete |
 | 06-02 | 2 | yes | Workflow command namespaces (interview/start+list, generate/validate, install/preview) | Complete |
 | 06-03 | 2 | yes | Interactive help system (wizard + hints) | Complete |
-| 06-04 | 2 | yes | Help enhancement | Pending |
+| 06-04 | 2 | yes | First-run tutorial with preset domains | Complete |
+
+**Phase 6 Complete:** CLI polish finished with tutorial system, first-run detection, workflow namespaces, wizard, and hint system. All 26 plans across all 6 phases complete.
