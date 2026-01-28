@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 6 of 6 (CLI Polish)
-Plan: Not started
-Status: Phase 5 complete - Multi-domain proof validated
-Last activity: 2025-01-27 — Multi-domain validation tests passing, PROOF.md created
+Plan: 1 of 4 in current phase
+Status: In progress
+Last activity: 2026-01-28 — Completed 06-01 - CLI UX infrastructure
 
-Progress: [████████████████████] 83% (Phase 5 of 6 complete, Phase 6 pending)
+Progress: [██████████████████░] 87% (Plan 23 of 26 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 22
-- Average duration: 3.8 minutes
-- Total execution time: ~84 minutes
+- Total plans completed: 23
+- Average duration: 3.7 minutes
+- Total execution time: ~86 minutes
 
 **By Phase:**
 
@@ -32,9 +32,10 @@ Progress: [████████████████████] 83% (Ph
 | 3 | 3 | 3 | 5 min |
 | 4 | 4 | 4 | 4.5 min |
 | 5 | 4 | 4 | 2.3 min |
+| 6 | 1 | 1 | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-04 (5 min), 05-01 (2 min), 05-02 (2 min), 05-03 (3 min), 05-04 (4 min)
+- Last 5 plans: 05-02 (2 min), 05-03 (3 min), 05-04 (4 min), 06-01 (2 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -172,6 +173,13 @@ Recent decisions affecting current work:
 - Degradation is always gradual time-dependent erosion across all domains
 - PROOF.md documents complete side-by-side comparison of all three domains
 
+**Plan 06-01 Decisions (2026-01-28):**
+- Used conf package for XDG-compliant config storage (~/.config/schema/ on macOS/Linux)
+- ErrorCategory enum maps to specific chalk colors (red=user, yellow=system, magenta=validation, cyan=installation)
+- Factory functions for common error scenarios reduce boilerplate in CLI commands
+- Recoverable flag enables conditional error handling (e.g., retry logic)
+- Per-version feature detection via isFirstRunForVersion for future feature rollouts
+
 ### Pending Todos
 
 None yet.
@@ -182,10 +190,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2025-01-27
-Stopped at: Completed 05-04 - Multi-domain validation complete, PROOF.md created, Phase 5 complete
+Last session: 2026-01-28
+Stopped at: Completed 06-01 - CLI UX infrastructure
 Resume file: None
-Next: Phase 6 - CLI Polish (pending)
+Next: 06-02 - Tutorial Command
 
 ## Phase 1 Plans Created
 
