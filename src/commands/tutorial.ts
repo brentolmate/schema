@@ -269,6 +269,9 @@ function showStep(step: number, title: string): void {
 
 /**
  * Execute the tutorial workflow with a selected domain
+ *
+ * This bypasses the interactive interview by using preset answers.
+ * Instead of runInterview with interactive prompts, we directly save the preset IR.
  */
 export async function executeWorkflow(domain: TutorialDomain): Promise<TutorialResult> {
   const result: TutorialResult = {
