@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 6 of 6 (CLI Polish)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-01-28 — Completed 06-02 - Workflow Command Namespaces
+Last activity: 2026-01-28 — Completed 06-03 - Interactive Help System
 
-Progress: [██████████████████░] 88% (Plan 24 of 26 complete)
+Progress: [██████████████████░] 92% (Plan 25 of 26 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 24
-- Average duration: 3.8 minutes
-- Total execution time: ~90 minutes
+- Total plans completed: 25
+- Average duration: 3.7 minutes
+- Total execution time: ~93 minutes
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [██████████████████░] 88% (Plan 
 | 3 | 3 | 3 | 5 min |
 | 4 | 4 | 4 | 4.5 min |
 | 5 | 4 | 4 | 2.3 min |
-| 6 | 2 | 2 | 3 min |
+| 6 | 3 | 3 | 2.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 05-02 (2 min), 05-03 (3 min), 05-04 (4 min), 06-01 (2 min), 06-02 (4 min)
+- Last 5 plans: 05-02 (2 min), 05-03 (3 min), 05-04 (4 min), 06-01 (2 min), 06-02 (4 min), 06-03 (3 min)
 - Trend: On track
 
 *Updated after each plan completion*
@@ -186,6 +186,13 @@ Recent decisions affecting current work:
 - Each workflow has specialized subcommands: interview (start, list), generate (validate), install (preview)
 - Chalk color formatting added to all command modules for consistent UX
 
+**Plan 06-03 Decisions (2026-01-28):**
+- HintState extended beyond success/error/partial to include collision, empty, missing-model for specific error states
+- Wizard asks "What would you like to do?" instead of listing commands - user-focused terminology over CLI commands
+- Hints use chalk.dim() for subtle appearance that doesn't clutter output
+- Hints are command:state keyed with fallback to generic command state (interview/start:success, generate:success, install:success)
+- Wizard loop pattern: confirm() after each action to continue or exit
+
 ### Pending Todos
 
 None yet.
@@ -197,9 +204,9 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 06-02 - Workflow Command Namespaces
+Stopped at: Completed 06-03 - Interactive Help System
 Resume file: None
-Next: 06-03 - Tutorial Command
+Next: 06-04 - Help enhancement (final phase plan)
 
 ## Phase 1 Plans Created
 
@@ -261,5 +268,5 @@ Next: 06-03 - Tutorial Command
 |------|------|------------|-------|--------|
 | 06-01 | 1 | yes | CLI UX infrastructure (CliError, chalk formatting) | Complete |
 | 06-02 | 2 | yes | Workflow command namespaces (interview/start+list, generate/validate, install/preview) | Complete |
-| 06-03 | 2 | yes | Tutorial command | Pending |
+| 06-03 | 2 | yes | Interactive help system (wizard + hints) | Complete |
 | 06-04 | 2 | yes | Help enhancement | Pending |
