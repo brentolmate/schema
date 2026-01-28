@@ -14,6 +14,7 @@ import input from '@inquirer/input';
 import { startInterview, listInterviews } from './interview.js';
 import { generateDomain, validateDomain } from './generate.js';
 import { installDomain, previewInstall } from './install.js';
+import { runTutorial } from './tutorial.js';
 
 /**
  * Main wizard action - shows interactive menu and executes selected action
@@ -29,6 +30,11 @@ export async function showWizard(): Promise<void> {
     const action = await select({
       message: 'What would you like to do?',
       choices: [
+        {
+          name: 'Run the tutorial',
+          description: 'Interactive walkthrough of the Schema workflow',
+          value: 'tutorial',
+        },
         {
           name: 'Create a new domain methodology',
           description: 'Start an interview to extract domain understanding',
@@ -76,6 +82,9 @@ export async function showWizard(): Promise<void> {
 
     // Execute the selected action
     switch (action) {
+      case 'tutorial':
+        await handleTutorial();
+        break;
       case 'interview-start':
         await handleInterviewStart();
         break;
@@ -117,6 +126,13 @@ export async function showWizard(): Promise<void> {
       }
     }
   }
+}
+
+/**
+ * Handle tutorial action
+ */
+async function handleTutorial(): Promise<void> {
+  await runTutorial({ force: true });
 }
 
 /**
