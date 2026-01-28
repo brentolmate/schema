@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: LLM Content & Hybrid Pipeline** - Domain-specific content generation using LLM intelligence
 - [x] **Phase 4: Validation & Installation** - Safety gates and installation to Claude Code skills directory
 - [x] **Phase 5: Multi-Domain Proof** - Validation across three meaningfully different domains
-- [ ] **Phase 6: CLI Polish** - User experience refinement and iteration support
+- [x] **Phase 6: CLI Polish** - User experience refinement and iteration support
 
 ## Phase Details
 
@@ -174,13 +174,13 @@ Plans:
 
 **Plans**: 4 plans in 4 waves
 
-**Status:** 🔄 Planning in progress
+**Status:** ✅ Complete (2026-01-28)
 
 Plans:
-- [ ] 06-01-PLAN.md — Config persistence + error categorization (conf, chalk, ora)
-- [ ] 06-02-PLAN.md — Command namespacing (interview/, generate/, install/ groups)
-- [ ] 06-03-PLAN.md — Help system (interactive wizard + contextual hints)
-- [ ] 06-04-PLAN.md — First-run tutorial + verification
+- [x] 06-01-PLAN.md — Config persistence + error categorization (conf, chalk, ora)
+- [x] 06-02-PLAN.md — Command namespacing (interview/, generate/, install/ groups)
+- [x] 06-03-PLAN.md — Help system (interactive wizard + contextual hints)
+- [x] 06-04-PLAN.md — First-run tutorial + verification
 
 ---
 
@@ -196,6 +196,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. LLM Content & Hybrid Pipeline | 3/3 | ✅ Complete | 2026-01-22 |
 | 4. Validation & Installation | 4/4 | ✅ Complete | 2026-01-22 |
 | 5. Multi-Domain Proof | 4/4 | ✅ Complete | 2025-01-27 |
-| 6. CLI Polish | 0/4 | 🔄 Planning | - |
+| 6. CLI Polish | 4/4 | ✅ Complete | 2026-01-28 |
 
-**Overall Progress:** 5/6 phases complete (83%)
+**Overall Progress:** 6/6 phases complete (100%)

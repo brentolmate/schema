@@ -47,17 +47,17 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Installation
 
 - [x] **INST-01**: Installation is idempotent (running twice doesn't break things)
-- [ ] **INST-02**: System provides helpful error messages (not technical failures)
+- [x] **INST-02**: System provides helpful error messages (not technical failures)
 - [x] **INST-03**: System supports dry-run mode (validate without touching filesystem)
 - [x] **INST-04**: System shows preview/diff before writing files
 - [x] **INST-05**: System supports rollback capability (undo failed generation)
 
 ### CLI
 
-- [ ] **CLI-01**: System provides --help flag with usage examples
+- [x] **CLI-01**: System provides --help flag with usage examples
 - [x] **CLI-02**: System uses Inquirer-style interactive prompts
-- [ ] **CLI-03**: System provides progressive disclosure (simple first use, power features later)
-- [ ] **CLI-04**: All commands have clear namespacing (`/schema:*`)
+- [x] **CLI-03**: System provides progressive disclosure (simple first use, power features later)
+- [x] **CLI-04**: All commands have clear namespacing (`/schema:*`)
 
 ### Multi-Domain Proof
 
@@ -130,27 +130,27 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GEN-06 | Phase 3 | Complete |
 | GEN-07 | Phase 3 | Complete |
 | GEN-08 | Phase 1 | Complete |
-| GEN-09 | Phase 4 | Pending |
-| VALD-01 | Phase 4 | Pending |
-| VALD-02 | Phase 4 | Pending |
-| VALD-03 | Phase 4 | Pending |
-| VALD-04 | Phase 4 | Pending |
-| VALD-05 | Phase 4 | Pending |
-| VALD-06 | Phase 4 | Pending |
-| INST-01 | Phase 4 | Pending |
-| INST-02 | Phase 6 | Pending |
-| INST-03 | Phase 4 | Pending |
-| INST-04 | Phase 4 | Pending |
-| INST-05 | Phase 4 | Pending |
-| CLI-01 | Phase 6 | Pending |
-| CLI-02 | Phase 1 | Pending |
-| CLI-03 | Phase 6 | Pending |
-| CLI-04 | Phase 6 | Pending |
-| PROOF-01 | Phase 5 | Pending |
-| PROOF-02 | Phase 5 | Pending |
-| PROOF-03 | Phase 5 | Pending |
-| PROOF-04 | Phase 5 | Pending |
-| PROOF-05 | Phase 5 | Pending |
+| GEN-09 | Phase 4 | Complete |
+| VALD-01 | Phase 4 | Complete |
+| VALD-02 | Phase 4 | Complete |
+| VALD-03 | Phase 4 | Complete |
+| VALD-04 | Phase 4 | Complete |
+| VALD-05 | Phase 4 | Complete |
+| VALD-06 | Phase 4 | Complete |
+| INST-01 | Phase 4 | Complete |
+| INST-02 | Phase 6 | Complete |
+| INST-03 | Phase 4 | Complete |
+| INST-04 | Phase 4 | Complete |
+| INST-05 | Phase 4 | Complete |
+| CLI-01 | Phase 6 | Complete |
+| CLI-02 | Phase 1 | Complete |
+| CLI-03 | Phase 6 | Complete |
+| CLI-04 | Phase 6 | Complete |
+| PROOF-01 | Phase 5 | Complete |
+| PROOF-02 | Phase 5 | Complete |
+| PROOF-03 | Phase 5 | Complete |
+| PROOF-04 | Phase 5 | Complete |
+| PROOF-05 | Phase 5 | Complete |
 
 **Coverage:**
 - v1 requirements: 35 total
